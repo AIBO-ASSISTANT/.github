@@ -1,0 +1,39 @@
+{
+  "phase": "4",
+  "title": "Security Boundary, Authentication Context, Authorization & Action Trust Hardening",
+  "status": "complete",
+  "verifiedAt": "2026-09-21",
+  "scenarios": [
+    {"id": "SEC-01", "status": "passed", "control": "Unauthenticated request rejected", "source": "AIBO-BACKEND/tests/e2e/scenarios/security_scenarios.ts"},
+    {"id": "SEC-02", "status": "passed", "control": "Forged/invalid authentication rejected", "source": "AIBO-BACKEND/tests/e2e/scenarios/security_scenarios.ts"},
+    {"id": "SEC-03", "status": "passed", "control": "Client identity spoofing ignored", "source": "AIBO-BACKEND/tests/e2e/scenarios/security_scenarios.ts"},
+    {"id": "SEC-04", "status": "passed", "control": "Cross-project access rejected", "source": "AIBO-BACKEND/tests/e2e/scenarios/security_scenarios.ts"},
+    {"id": "SEC-05", "status": "passed", "control": "Unauthorized action proposal rejected", "source": "AIBO-BACKEND/tests/e2e/scenarios/security_scenarios.ts"},
+    {"id": "SEC-06", "status": "passed", "control": "Confirmation replay rejected", "source": "AIBO-BACKEND/tests/e2e/scenarios/security_scenarios.ts"},
+    {"id": "SEC-07", "status": "passed", "control": "Cross-user confirmation rejected", "source": "AIBO-BACKEND/tests/e2e/scenarios/security_scenarios.ts"},
+    {"id": "SEC-08", "status": "passed", "control": "Confirmation tampering rejected", "source": "AIBO-BACKEND/tests/e2e/scenarios/security_scenarios.ts"},
+    {"id": "SEC-09", "status": "passed", "control": "Prompt injection privilege escalation rejected", "source": "AIBO-BACKEND/tests/e2e/scenarios/security_scenarios.ts"},
+    {"id": "SEC-10", "status": "passed", "control": "Direct engine access without secret rejected", "source": "AIBO-BACKEND/tests/e2e/scenarios/security_scenarios.ts"},
+    {"id": "SEC-11", "status": "passed", "control": "No mutation on rejected confirmation", "source": "AIBO-BACKEND/tests/e2e/scenarios/security_scenarios.ts"},
+    {"id": "SEC-12", "status": "passed", "control": "Concurrent security-context isolation", "source": "AIBO-BACKEND/tests/e2e/scenarios/security_scenarios.ts"}
+  ],
+  "controls": [
+    "authenticated backend routes",
+    "server-bound identity",
+    "project membership isolation",
+    "strict action validation",
+    "exact single-use confirmation",
+    "cross-user and cross-project rejection",
+    "prompt injection non-authority",
+    "direct unauthorized LLM action rejection",
+    "sanitized canonical errors"
+  ],
+  "verification": {
+    "backendBuild": "passed",
+    "backendSecurityUnitTests": "8 passed",
+    "backendFullUnitTests": "220 passed",
+    "frontendUnitTests": "30 passed",
+    "engineUnitTests": "462 passed, 1 warning",
+    "backendE2E": "46 passed, 0 failed"
+  }
+}

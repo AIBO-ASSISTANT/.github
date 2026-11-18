@@ -1,0 +1,26 @@
+{
+  "phase": 8,
+  "status": "complete",
+  "verification_timestamp": "2026-09-21",
+  "gateway_boundary_verified": true,
+  "direct_sdk_bypass_verified": true,
+  "retry_policy_verified": true,
+  "fallback_policy_verified": true,
+  "deadline_policy_verified": true,
+  "physical_attempt_bounds_verified": true,
+  "tests": {
+    "engine_phase8_focused": "Covered by final full regression: 8 Phase 8 governance tests passed",
+    "engine_full": "477 passed, 1 warning (2026-09-21, 14.95s)",
+    "backend": "224 passed / 23 suites",
+    "backend_build": "passed",
+    "frontend": "32 passed / 10 suites",
+    "cross_repository_e2e": "91 passed / 91 scenarios (2026-09-21, 90.67s)"
+  },
+  "known_limitations": [
+    "The deprecated google-generativeai SDK should be migrated in a future bounded adapter-only change."
+  ],
+  "deployment": {
+    "engine_image": "rebuilt and healthy",
+    "backend_image": "rebuilt; container was starting when the deployment snapshot was taken"
+  }
+}

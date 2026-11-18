@@ -1,0 +1,48 @@
+{
+  "release": "AIBO V1.0",
+  "phase": 10,
+  "status": "PHASE 10 COMPLETE",
+  "verification_timestamp": "2026-09-22",
+  "verification_scope": "Local repository, deterministic tests, Docker Compose runtime, and static release audit. No production traffic or capacity SLA is claimed.",
+  "gates": {
+    "contract_freeze": {"status": "PASS", "evidence": "Static audit across Engine, Backend, Frontend, E2E, OpenAPI, and frozen contract documents; historical stale-state wording corrected."},
+    "state_machine": {"status": "PASS", "evidence": "501 Engine tests and 92 E2E scenarios cover explicit transitions and terminal-state escape rejection."},
+    "security": {"status": "PASS", "evidence": "Backend regression passed 224/224; security scenarios SEC-01..SEC-12 passed in the complete E2E run."},
+    "durable_state": {"status": "PASS", "evidence": "STATE-01..STATE-09 passed, including restart recovery and atomic claiming."},
+    "llm_governance": {"status": "PASS", "evidence": "LLM-01..LLM-16 and Engine gateway governance tests passed; provider SDK imports remain confined to adapters."},
+    "configuration": {"status": "PASS", "evidence": "Phase 9 configuration tests and CFG-01 passed."},
+    "deployment": {"status": "PASS", "evidence": "docker compose config and exact combined docker compose build passed; all five services healthy and all health/readiness/metrics probes returned 200."},
+    "rollback": {"status": "PASS", "evidence": "MIG-13 legacy rollback path passed in the complete 92-scenario E2E run; legacy routes remained operational."}
+  },
+  "tests": {
+    "engine": {"status": "PASS_CONTAINER_VERIFIED", "passed": 501, "failed": 0, "warnings": 2, "evidence": "Clean Python 3.13 container with complete workspace mounted."},
+    "backend": {"status": "PASS", "passed": 224, "failed": 0, "suites": 23, "evidence": "Fresh npm test run on 2026-09-22."},
+    "frontend": {"status": "PASS", "passed": 32, "failed": 0, "suites": 10, "evidence": "Fresh npm test run on 2026-09-22."},
+    "cross_repository_e2e": {"status": "PASS", "passed": 92, "failed": 0, "executed": 92, "evidence": "Docker-hosted deterministic Engine and isolated Backend test server; complete suite passed."}
+  },
+  "build": {
+    "backend": "PASS",
+    "docker_compose_config": "PASS",
+    "docker_compose_build": "PASS",
+    "frontend_production_build": "PASS via Docker build"
+  },
+  "deployment": {
+    "compose_runtime": "PASS",
+    "services": ["aibo-engine", "aibo-backend", "aibo-frontend", "mongodb", "redis"],
+    "health_and_readiness": "PASS",
+    "metrics": "PASS",
+    "engine_backend_restart_recovery": "PASS",
+    "clean_rebuild": "PASS"
+  },
+  "warnings": [
+    "Backend emitted non-blocking Mongoose findOneAndUpdate/findOneAndReplace new-option deprecation warnings.",
+    "Frontend emitted Node experimental type-stripping warning.",
+    "Engine historical evidence contains one Starlette deprecation warning.",
+    "Docker CLI reported local Docker config permission warnings during verification."
+  ],
+  "blocking_items": [],
+  "known_limitations": [
+    "No live production deployment, traffic observation, or capacity SLA is claimed.",
+    "The root workspace is a deployment workspace and has no valid Git repository metadata; service repository commits are recorded in the release manifest."
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "contract_version": "1.0.0-canonical-freeze-phase1",
+  "title": "AIBO V1.0 Canonical Orchestration Contract",
+  "description": "Authoritative machine-readable contract for AIBO cognitive pipeline orchestration, state transitions, schemas, and security invariants.",
+  "status": "FROZEN",
+  "canonical_endpoint": {
+    "path": "/orchestrate",
+    "method": "POST",
+    "auth_type": "X-Engine-Secret",
+    "aliases": [
+      {
+        "path": "/ai-engine/orchestrate",
+        "method": "POST",
+        "relationship": "direct_mounted_alias",
+        "description": "Mounted route resolving to identical handler, models, and execution plane."
+      }
+    ]
+  },
+  "lifecycle_states": [
+    "received",
+    "processing",
+    "needs_clarification",
+    "answer_ready",
+    "action_proposed",
+    "awaiting_confirmation",
+    "confirmed",
+    "executing",
+    "completed",
+    "failed",
+    "cancelled"
+  ],
+  "terminal_states": [
+    "completed",
+    "failed",
+    "cancelled"
+  ],
+  "allowed_transitions": [
+    {"from": "received", "to": "processing", "reason": "Request accepted and pipeline processing started"},
+    {"from": "received", "to": "failed", "reason": "Ingest validation failed"},
+    {"from": "processing", "to": "needs_clarification", "reason": "Understanding or planning requires user clarification"},
+    {"from": "processing", "to": "answer_ready", "reason": "Conversational reply or information retrieval ready"},
+    {"from": "processing", "to": "action_proposed", "reason": "Plan and actions formulated"},
+    {"from": "processing", "to": "failed", "reason": "Pipeline execution failed or action policy denied"},
+    {"from": "action_proposed", "to": "awaiting_confirmation", "reason": "Actions require explicit user confirmation"},
+    {"from": "action_proposed", "to": "executing", "reason": "Actions permitted for direct autonomous execution"},
+    {"from": "action_proposed", "to": "failed", "reason": "Action validation or policy check failed"},
+    {"from": "awaiting_confirmation", "to": "confirmed", "reason": "Valid matching confirmation token received"},
+    {"from": "awaiting_confirmation", "to": "cancelled", "reason": "User explicitly cancelled pending action"},
+    {"from": "awaiting_confirmation", "to": "failed", "reason": "Confirmation token mismatched, expired, or invalid"},
+    {"from": "confirmed", "to": "executing", "reason": "Executing server-held pre-authorized action"},
+    {"from": "executing", "to": "completed", "reason": "Execution succeeded"},
+    {"from": "executing", "to": "failed", "reason": "Execution failed"},
+    {"from": "answer_ready", "to": "completed", "reason": "Conversation completed"},
+    {"from": "needs_clarification", "to": "completed", "reason": "Clarification prompt delivered"}
+  ],
+  "request_fields": {
+    "user_message": {
+      "type": "string",
+      "required": true,
+      "max_length": 4000,
+      "trust_classification": "CLIENT_PROVIDED_CONTEXT"
+    },
+    "user_id": {
+      "type": "string",
+      "required": false,
+      "default": "default_user",
+      "trust_classification": "SERVER_DERIVED"
+    },
+    "conversation_id": {
+      "type": "string",
+      "required": false,
+      "default": null,
+      "trust_classification": "CLIENT_PROVIDED_CONTEXT"
+    },
+    "project_id": {
+      "type": "string",
+      "required": false,
+      "default": null,
+      "trust_classification": "CLIENT_PROVIDED_CONTEXT"
+    },
+    "request_id": {
+      "type": "string",
+      "required": false,
+      "default": null,
+      "trust_classification": "CLIENT_CONTROLLED"
+    },
+    "confirmation": {
+      "type": "object",
+      "required": false,
+      "default": null,
+      "trust_classification": "CLIENT_PROVIDED_CONTEXT",
+      "schema_ref": "#/confirmation_response_schema"
+    },
+    "timezone": {
+      "type": "string",
+      "required": false,
+      "default": "UTC",
+      "trust_classification": "CLIENT_PROVIDED_CONTEXT"
+    },
+    "reference_date": {
+      "type": "string",
+      "required": false,
+      "default": null,
+      "trust_classification": "CLIENT_PROVIDED_CONTEXT"
+    },
+    "conversation_history": {
+      "type": "array",
+      "required": false,
+      "default": [],
+      "trust_classification": "CLIENT_PROVIDED_CONTEXT"
+    },
+    "user_preferences": {
+      "type": "array",
+      "required": false,
+      "default": [],
+      "trust_classification": "CLIENT_PROVIDED_CONTEXT"
+    },
+    "dry_run": {
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "trust_classification": "CLIENT_CONTROLLED"
+    }
+  },
+  "response_fields": {
+    "lifecycle_state": {"type": "string", "enum_ref": "#/lifecycle_states"},
+    "status": {"type": "string", "description": "Backward-compatible status"},
+    "response": {"type": "string", "description": "Canonical natural language response"},
+    "response_text": {"type": "string", "description": "Legacy alias of response"},
+    "request_id": {"type": "string", "description": "Canonical trace/correlation identifier"},
+    "conversation_id": {"type": "string", "description": "Canonical session identifier"},
+    "requires_clarification": {"type": "boolean"},
+    "clarification_questions": {"type": "array", "items": {"type": "string"}},
+    "action": {"type": "object", "schema_ref": "#/action_proposal_schema", "nullable": true},
+    "confirmation": {"type": "object", "schema_ref": "#/confirmation_payload_schema", "nullable": true},
+    "error": {"type": "object", "schema_ref": "#/error_schema", "nullable": true},
+    "latency_ms": {"type": "number"},
+    "metadata": {"type": "object"}
+  },
+  "action_proposal_schema": {
+    "type": "object",
+    "properties": {
+      "action_id": {"type": "string"},
+      "type": {"type": "string"},
+      "payload": {"type": "object", "description": "Proposal presentation data only; NOT authoritative execution input"},
+      "target": {"type": "string"},
+      "requires_confirmation": {"type": "boolean"},
+      "risk_level": {"type": "string", "enum": ["low", "medium", "high"]}
+    },
+    "required": ["action_id", "type", "requires_confirmation"]
+  },
+  "confirmation_response_schema": {
+    "type": "object",
+    "properties": {
+      "decision": {"type": "string", "enum": ["confirm", "cancel"]},
+      "token": {"type": "string", "description": "Mandatory single-use token bound to pending action"}
+    },
+    "required": ["decision", "token"]
+  },
+  "confirmation_payload_schema": {
+    "type": "object",
+    "properties": {
+      "required": {"type": "boolean"},
+      "token": {"type": "string"},
+      "action_id": {"type": "string", "nullable": true},
+      "expires_at": {"type": "string", "format": "date-time", "nullable": true},
+      "summary": {"type": "string"}
+    },
+    "required": ["required", "token"]
+  },
+  "error_schema": {
+    "type": "object",
+    "properties": {
+      "code": {"type": "string", "enum_ref": "#/error_codes"},
+      "message": {"type": "string"},
+      "request_id": {"type": "string", "nullable": true},
+      "retryable": {"type": "boolean"},
+      "details": {"type": "array"}
+    },
+    "required": ["code", "message", "retryable"]
+  },
+  "error_codes": [
+    "VALIDATION_ERROR",
+    "AUTHENTICATION_ERROR",
+    "AUTHORIZATION_ERROR",
+    "CONFIRMATION_REQUIRED",
+    "CONFIRMATION_INVALID",
+    "ACTION_EXPIRED",
+    "ACTION_ALREADY_EXECUTED",
+    "LLM_ERROR",
+    "UPSTREAM_TIMEOUT",
+    "INTERNAL_ERROR"
+  ],
+  "security_invariants": [
+    {
+      "id": "SEC-INV-01",
+      "rule": "No execution on REQUIRE_CONFIRMATION or DENY without prior valid user confirmation."
+    },
+    {
+      "id": "SEC-INV-02",
+      "rule": "Client action payload is proposal data only; server executes exact server-held pending action."
+    },
+    {
+      "id": "SEC-INV-03",
+      "rule": "Confirmation tokens are single-use and consumed immediately upon first confirmation or cancellation."
+    },
+    {
+      "id": "SEC-INV-04",
+      "rule": "Expired confirmation tokens are rejected and never dispatched to execution."
+    },
+    {
+      "id": "SEC-INV-05",
+      "rule": "Zero secret leakage in error responses or logs (no API keys, credentials, or tokens exposed)."
+    },
+    {
+      "id": "SEC-INV-06",
+      "rule": "Client-provided identity fields cannot override authenticated caller identity."
+    }
+  ],
+  "compatibility_information": {
+    "production_routes": {
+      "frontend_to_backend": "POST /api/v1/engine/process",
+      "backend_to_engine": "POST /api/v1/engine/respond -> POST /response-engine/respond"
+    },
+    "canonical_route": "POST /orchestrate",
+    "production_traffic_migrated": false,
+    "legacy_endpoints_preserved": ["/process", "/respond"],
+    "fallback_confirmation": "Regex fallback preserved when structured confirmation is omitted"
+  }
+}

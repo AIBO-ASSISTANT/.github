@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document defines incident classification, operational escalation, and post-mortem procedures for AIBO Assistant. Operational execution during active degradation is governed by the [V1.0 Incident Runbook](file:///c:/Projects/AIBO_ASSISTANT/docs/operations/V1.0_INCIDENT_RUNBOOK.md).
+This document defines incident classification, operational escalation, and post-mortem procedures for AIBO Assistant. Operational execution during active degradation is governed by the [V1.0 Incident Runbook](../operations/V1.0_INCIDENT_RUNBOOK.md).
 
 ---
 
@@ -30,7 +30,7 @@ graph TD
 1. **Detection & Triage**: Alerts trigger via `/api/v1/health/ready`, elevated 5xx rate, or provider timeouts. Incident commander declares severity and notifies stakeholders.
 2. **Mitigation First**: Priority is stabilizing user impact before diagnosing root cause. Common playbooks:
    - *Provider Outage*: Flip `PRIMARY_LLM_PROVIDER` to `ollama` or fallback provider.
-   - *Regression on Deploy*: Execute [`V1.0_PRODUCTION_ROLLBACK_RUNBOOK.md`](file:///c:/Projects/AIBO_ASSISTANT/docs/operations/V1.0_PRODUCTION_ROLLBACK_RUNBOOK.md).
+   - *Regression on Deploy*: Execute [`V1.0_PRODUCTION_ROLLBACK_RUNBOOK.md`](../operations/V1.0_PRODUCTION_ROLLBACK_RUNBOOK.md).
    - *Database Saturation*: Restart stuck connections or scale replica set read preferences.
 3. **Verification**: Execute non-destructive smoke suite (`scripts/phase11_smoke.ps1`) to confirm all user flows function normally.
 4. **Post-Mortem**: Document root cause, timeline, contributing factors, and preventative action items within 48 hours. Post-mortems are blameless and focus on structural safeguards.

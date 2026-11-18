@@ -44,7 +44,7 @@ VITE_SOCKET_URL=http://localhost:5000
 
 ## AI Cognitive Engine (`AIBO-ENGINE-V1.0/.env`)
 
-`AIBO-ENGINE-V1.0` dependencies are formally managed via [`pyproject.toml`](file:///c:/Projects/AIBO_ASSISTANT/AIBO-ENGINE-V1.0/pyproject.toml). Configure `AIBO-ENGINE-V1.0/.env`:
+`AIBO-ENGINE-V1.0` dependencies are formally managed via `pyproject.toml`. Configure `AIBO-ENGINE-V1.0/.env`:
 
 ```env
 PORT=5001

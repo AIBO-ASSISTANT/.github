@@ -4,10 +4,10 @@
 
 | Environment | Purpose | Infrastructure & Lifecycle | Status |
 | --- | --- | --- | --- |
-| **Local Development** | Contributor feature development and debugging | Run natively (`uv`, `npm run dev`) or via [`docker-compose.yml`](file:///c:/Projects/AIBO_ASSISTANT/docker-compose.yml). Relies on local MongoDB replica set (`rs0`) and Redis 7. Mock LLM or API keys supported. | Active & Verified |
+| **Local Development** | Contributor feature development and debugging | Run natively (`uv`, `npm run dev`) or via `docker-compose.yml`. Relies on local MongoDB replica set (`rs0`) and Redis 7. Mock LLM, local Ollama, or API keys supported. | Active & Verified |
 | **Continuous Integration (CI)** | Automated pull-request validation, linting, and regression testing | GitHub Actions runner environments executing isolated unit, integration, and security matrices across Node 22, Python 3.11, and Vite. | Active & Passing (1,128 tests) |
 | **Staging / Pre-Production** | Production-mirror integration verification and canary testing | Multi-container Docker Compose deployment with TLS termination, rate-limiting, and staging LLM provider quotas. Validated via `scripts/phase11_smoke.ps1`. | Ready for Release Candidate |
-| **Production** | User-facing runtime | Controlled Docker container deployment governed by [`docs/operations/V1.0_PRODUCTION_DEPLOYMENT_RUNBOOK.md`](file:///c:/Projects/AIBO_ASSISTANT/docs/operations/V1.0_PRODUCTION_DEPLOYMENT_RUNBOOK.md). | Production-Ready Architecture |
+| **Production** | User-facing runtime | Controlled Docker container deployment governed by [`../operations/V1.0_PRODUCTION_DEPLOYMENT_RUNBOOK.md`](../operations/V1.0_PRODUCTION_DEPLOYMENT_RUNBOOK.md). | Production-Ready Architecture |
 
 ---
 

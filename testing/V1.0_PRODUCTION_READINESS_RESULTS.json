@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "phase": "11",
+  "status": "COMPLETE_WITH_LIMITATIONS",
+  "scope": "repository_and_local_container_evidence",
+  "production_certification": "BLOCKED",
+  "limitations": [
+    "No external production environment was available in this workspace.",
+    "Production MongoDB, Redis, LLM connectivity, external observability, capacity approvals, and DNS/TLS were not certified."
+  ],
+  "evidence": {
+    "engine_tests_phase11_container": "501 passed, 0 failed, 2 warnings",
+    "backend_tests_phase11_isolated_database": "224 passed, 0 failed",
+    "backend_build_phase11": "passed",
+    "frontend_tests_phase11": "32 passed, 0 failed",
+    "frontend_build_phase11": "passed",
+    "phase10_cross_repository_e2e": "92 passed, 0 failed",
+    "compose_config_phase11": "passed",
+    "mongodb_ping_phase11": "passed",
+    "redis_ping_phase11": "passed",
+    "production_configuration_preflight_phase11": "15 passed, 0 blocked or failed",
+    "local_smoke_phase11": "8 probes passed, including authenticated canonical configuration"
+  },
+  "required_operator_actions": [
+    "Certify production MongoDB, Redis, provider connectivity, external telemetry, capacity, DNS/TLS, and rollback in the target environment.",
+    "Attach redacted preflight and smoke evidence without secrets or tokens."
+  ]
+}

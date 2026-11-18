@@ -1,0 +1,19 @@
+{
+  "release": "AIBO V1.0",
+  "phase": 10,
+  "verification_timestamp": "2026-09-22",
+  "matrix_status": "PASS",
+  "rows": [
+    {"area": "Engine", "command": "python -m pytest (clean Python 3.13 container equivalent)", "status": "PASS", "actual": "501 passed, 0 failed, 2 warnings"},
+    {"area": "Backend tests", "command": "cd AIBO-BACKEND; npm test", "status": "PASS", "actual": "224 passed, 0 failed, 23 suites"},
+    {"area": "Backend build", "command": "cd AIBO-BACKEND; npm run build", "status": "PASS", "actual": "TypeScript build exited 0"},
+    {"area": "Frontend tests", "command": "cd AIBO-FRONTEND; npm test", "status": "PASS", "actual": "32 passed, 0 failed, 10 suites"},
+    {"area": "Cross-repository E2E", "command": "cd AIBO-BACKEND; npm run test:e2e (Docker deterministic Engine)", "status": "PASS", "actual": "92 passed, 0 failed"},
+    {"area": "Compose config", "command": "docker compose config", "status": "PASS", "actual": "Resolved five-service configuration"},
+    {"area": "Compose build", "command": "docker compose build", "status": "PASS", "actual": "Engine, Backend, and Frontend images built successfully"},
+    {"area": "Compose runtime", "command": "docker compose up -d; docker compose ps", "status": "PASS_WITH_EXISTING_IMAGES", "actual": "Engine, Backend, Frontend, MongoDB, Redis healthy"},
+    {"area": "Health/readiness/metrics", "command": "HTTP probes against Engine, Backend, Frontend", "status": "PASS", "actual": "All requested probes returned HTTP 200"},
+    {"area": "Restart recovery", "command": "docker compose restart aibo-engine aibo-backend", "status": "PASS", "actual": "Both services healthy and ready after restart"},
+    {"area": "Rollback", "command": "Canonical to legacy operational drill", "status": "PASS", "actual": "Current MIG-13 E2E scenario passed; /process and /respond compatibility passed"}
+  ]
+}

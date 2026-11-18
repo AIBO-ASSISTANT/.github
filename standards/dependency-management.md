@@ -22,7 +22,7 @@
 - Development utilities: `vitest`, `@testing-library/react`, `eslint`, `prettier`.
 
 ### 3. `AIBO-ENGINE-V1.0` (Python 3.11+)
-- Formal package manifest codified in [`pyproject.toml`](file:///c:/Projects/AIBO_ASSISTANT/AIBO-ENGINE-V1.0/pyproject.toml).
+- Formal package manifest codified in `pyproject.toml`.
 - Local virtual environments managed via `uv` or `pip`.
 - Approved core dependencies: `fastapi`, `uvicorn`, `pydantic` (v2), `httpx`, `structlog`.
 - Cognitive provider SDKs: `google-genai`, `openai`, `ollama` integrated through the Multi-Provider Gateway with circuit breaker fallbacks.

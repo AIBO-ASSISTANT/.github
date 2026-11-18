@@ -8,13 +8,13 @@ This guide is the authoritative, step-by-step manual for configuring, building, 
 
 ### Container Topology & Port Allocations
 
-The containerized stack is orchestrated by the root [`docker-compose.yml`](file:///c:/Projects/AIBO_ASSISTANT/docker-compose.yml) and comprises six interconnected services across isolated network zones:
+The containerized stack is orchestrated by the root `docker-compose.yml` and comprises six interconnected services across isolated network zones:
 
 | Service Name | Container Image / Context | Host Port | Internal Port | Memory Req. | Purpose & Health Check |
 | --- | --- | --- | --- | --- | --- |
-| **`aibo-frontend`** | [`./AIBO-FRONTEND`](file:///c:/Projects/AIBO_ASSISTANT/AIBO-FRONTEND/Dockerfile) (Nginx + Vite build) | `8080` | `80` | ~128 MB | Serves static SPA; proxies `/api/` and `/socket.io/` to backend. Probes `wget http://127.0.0.1:80`. |
-| **`aibo-backend`** | [`./AIBO-BACKEND`](file:///c:/Projects/AIBO_ASSISTANT/AIBO-BACKEND/Dockerfile) (Node 22 Express 5) | `5000` | `5000` | ~512 MB | API perimeter gateway; evaluates auth, transactions, and contracts. Probes `/api/v1/health/ready`. |
-| **`aibo-engine`** | [`./AIBO-ENGINE-V1.0`](file:///c:/Projects/AIBO_ASSISTANT/AIBO-ENGINE-V1.0/Dockerfile) (Python 3.13 FastAPI) | `5001` | `5001` | ~512 MB | Cognitive NLU, LangGraph state machine, LLM Gateway. Probes `/ready`. |
+| **`aibo-frontend`** | `AIBO-FRONTEND/Dockerfile` (Nginx + Vite build) | `8080` | `80` | ~128 MB | Serves static SPA; proxies `/api/` and `/socket.io/` to backend. Probes `wget http://127.0.0.1:80`. |
+| **`aibo-backend`** | `AIBO-BACKEND/Dockerfile` (Node 22 Express 5) | `5000` | `5000` | ~512 MB | API perimeter gateway; evaluates auth, transactions, and contracts. Probes `/api/v1/health/ready`. |
+| **`aibo-engine`** | `AIBO-ENGINE-V1.0/Dockerfile` (Python 3.11+ FastAPI) | `5001` | `5001` | ~512 MB | Cognitive NLU, LangGraph state machine, LLM Gateway. Probes `/ready`. |
 | **`ollama`** | `ollama/ollama:latest` | `11434` | `11434` | 4 GB - 8 GB | Local LLM inference provider (`qwen2.5:7b` or `qwen2.5:3b`). Probes `ollama list`. |
 | **`mongodb`** | `mongo:6` | `27017` | `27017` | ~512 MB | Authoritative persistent store running as replica set `rs0`. Auto-initiates `rs0` via `mongosh`. |
 | **`redis`** | `redis:7-alpine` | `6380` | `6379` | ~128 MB | Ephemeral cache & token-bucket rate limiter. Probes `redis-cli ping`. |

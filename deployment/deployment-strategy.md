@@ -4,7 +4,7 @@
 
 AIBO Assistant V1.0 adopts a containerized, decoupled service architecture designed for reproducibility across local development, continuous integration, staging, and production environments.
 
-The system topology is codified in the root [`docker-compose.yml`](file:///c:/Projects/AIBO_ASSISTANT/docker-compose.yml) and governed by operational runbooks located in [`docs/operations/`](file:///c:/Projects/AIBO_ASSISTANT/docs/operations/).
+The system topology is codified in the root `docker-compose.yml` and governed by operational runbooks located in [`../operations/`](../operations/README.md).
 
 ---
 
@@ -48,11 +48,11 @@ graph TD
 
 Production operations are governed by dedicated runbooks in the repository:
 
-- **[V1.0 Production Deployment Runbook](file:///c:/Projects/AIBO_ASSISTANT/docs/operations/V1.0_PRODUCTION_DEPLOYMENT_RUNBOOK.md)**: Preconditions, preflight checks, container builds, controlled rollout steps, and stop conditions.
-- **[V1.0 Production Rollback Runbook](file:///c:/Projects/AIBO_ASSISTANT/docs/operations/V1.0_PRODUCTION_ROLLBACK_RUNBOOK.md)**: Instant recovery procedures, container rollbacks, and schema safety rules.
-- **[V1.0 Canonical Rollout Runbook](file:///c:/Projects/AIBO_ASSISTANT/docs/operations/V1.0_CANONICAL_ROLLOUT_RUNBOOK.md)**: Transition plan from legacy endpoints to canonical `POST /orchestrate`.
-- **[V1.0 Incident Runbook](file:///c:/Projects/AIBO_ASSISTANT/docs/operations/V1.0_INCIDENT_RUNBOOK.md)**: Triage, mitigation playbooks for provider outages, database degradation, and HMAC token validation failures.
-- **[V1.0 Production Readiness Review](file:///c:/Projects/AIBO_ASSISTANT/docs/operations/V1.0_PRODUCTION_READINESS.md)**: Operational gates and criteria checklist.
+- **[V1.0 Production Deployment Runbook](../operations/V1.0_PRODUCTION_DEPLOYMENT_RUNBOOK.md)**: Preconditions, preflight checks, container builds, controlled rollout steps, and stop conditions.
+- **[V1.0 Production Rollback Runbook](../operations/V1.0_PRODUCTION_ROLLBACK_RUNBOOK.md)**: Instant recovery procedures, container rollbacks, and schema safety rules.
+- **[V1.0 Canonical Rollout Runbook](../operations/V1.0_CANONICAL_ROLLOUT_RUNBOOK.md)**: Transition plan from legacy endpoints to canonical `POST /orchestrate`.
+- **[V1.0 Incident Runbook](../operations/V1.0_INCIDENT_RUNBOOK.md)**: Triage, mitigation playbooks for provider outages, database degradation, and HMAC token validation failures.
+- **[V1.0 Production Readiness Review](../operations/V1.0_PRODUCTION_READINESS.md)**: Operational gates and criteria checklist.
 
 ---
 

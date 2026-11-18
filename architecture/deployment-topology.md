@@ -118,6 +118,6 @@ docker compose ps
 ```
 
 Detailed operational runbooks:
-- [Production Deployment Runbook](../../docs/operations/V1.0_PRODUCTION_DEPLOYMENT_RUNBOOK.md)
-- [Production Rollback Runbook](../../docs/operations/V1.0_PRODUCTION_ROLLBACK_RUNBOOK.md)
-- [Incident Response Runbook](../../docs/operations/V1.0_INCIDENT_RUNBOOK.md)
+- [Production Deployment Runbook](../operations/V1.0_PRODUCTION_DEPLOYMENT_RUNBOOK.md)
+- [Production Rollback Runbook](../operations/V1.0_PRODUCTION_ROLLBACK_RUNBOOK.md)
+- [Incident Response Runbook](../operations/V1.0_INCIDENT_RUNBOOK.md)

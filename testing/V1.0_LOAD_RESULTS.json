@@ -1,0 +1,230 @@
+{
+  "phase": "7",
+  "generated_at": "2026-09-21T15:57:39.139Z",
+  "profiles": [
+    {
+      "test_id": "LOAD-10",
+      "configuration": {
+        "api_base": "http://127.0.0.1:5000/api/v1",
+        "duration_ms": 10000,
+        "deterministic": true,
+        "scenario_count": 3
+      },
+      "concurrency": 10,
+      "duration": 10109,
+      "request_count": 511,
+      "success_count": 511,
+      "failure_count": 0,
+      "timeout_count": 0,
+      "cancellation_count": 0,
+      "rate_limited_count": 0,
+      "status_counts": {
+        "200": 511
+      },
+      "P50": 179.08,
+      "P95": 325.55,
+      "P99": 417.65,
+      "resource_observations": {
+        "process_heap_used_mb_before": 7.17,
+        "process_heap_used_mb_after": 21.29,
+        "process_rss_mb_before": 67.79,
+        "process_rss_mb_after": 89.45
+      },
+      "database_observations": {
+        "source": "backend /health/metrics",
+        "before": {
+          "collected": true,
+          "generated_at": "2026-09-21T15:56:08.269Z",
+          "series_count": 6
+        },
+        "after": {
+          "collected": true,
+          "generated_at": "2026-09-21T15:56:18.340Z",
+          "series_count": 19
+        }
+      },
+      "provider_observations": {
+        "source": "engine /metrics",
+        "before": {
+          "collected": true,
+          "generated_at": "2026-09-21T15:56:08.283721+00:00",
+          "series_count": 3
+        },
+        "after": {
+          "collected": true,
+          "generated_at": "2026-09-21T15:56:18.345678+00:00",
+          "series_count": 9
+        }
+      },
+      "status": "measured"
+    },
+    {
+      "test_id": "LOAD-25",
+      "configuration": {
+        "api_base": "http://127.0.0.1:5000/api/v1",
+        "duration_ms": 10000,
+        "deterministic": true,
+        "scenario_count": 3
+      },
+      "concurrency": 25,
+      "duration": 10218,
+      "request_count": 522,
+      "success_count": 522,
+      "failure_count": 0,
+      "timeout_count": 0,
+      "cancellation_count": 0,
+      "rate_limited_count": 0,
+      "status_counts": {
+        "200": 522
+      },
+      "P50": 454.92,
+      "P95": 766.59,
+      "P99": 893.46,
+      "resource_observations": {
+        "process_heap_used_mb_before": 21.75,
+        "process_heap_used_mb_after": 23.67,
+        "process_rss_mb_before": 90,
+        "process_rss_mb_after": 102.14
+      },
+      "database_observations": {
+        "source": "backend /health/metrics",
+        "before": {
+          "collected": true,
+          "generated_at": "2026-09-21T15:56:18.350Z",
+          "series_count": 19
+        },
+        "after": {
+          "collected": true,
+          "generated_at": "2026-09-21T15:56:28.561Z",
+          "series_count": 19
+        }
+      },
+      "provider_observations": {
+        "source": "engine /metrics",
+        "before": {
+          "collected": true,
+          "generated_at": "2026-09-21T15:56:18.353125+00:00",
+          "series_count": 9
+        },
+        "after": {
+          "collected": true,
+          "generated_at": "2026-09-21T15:56:28.566172+00:00",
+          "series_count": 9
+        }
+      },
+      "status": "measured"
+    },
+    {
+      "test_id": "LOAD-50",
+      "configuration": {
+        "api_base": "http://127.0.0.1:5000/api/v1",
+        "duration_ms": 10000,
+        "deterministic": true,
+        "scenario_count": 3
+      },
+      "concurrency": 50,
+      "duration": 10402,
+      "request_count": 581,
+      "success_count": 581,
+      "failure_count": 0,
+      "timeout_count": 0,
+      "cancellation_count": 0,
+      "rate_limited_count": 0,
+      "status_counts": {
+        "200": 581
+      },
+      "P50": 833.87,
+      "P95": 1318.38,
+      "P99": 1494.22,
+      "resource_observations": {
+        "process_heap_used_mb_before": 24.1,
+        "process_heap_used_mb_after": 14.34,
+        "process_rss_mb_before": 102.14,
+        "process_rss_mb_after": 86.83
+      },
+      "database_observations": {
+        "source": "backend /health/metrics",
+        "before": {
+          "collected": true,
+          "generated_at": "2026-09-21T15:56:28.570Z",
+          "series_count": 19
+        },
+        "after": {
+          "collected": true,
+          "generated_at": "2026-09-21T15:56:38.963Z",
+          "series_count": 19
+        }
+      },
+      "provider_observations": {
+        "source": "engine /metrics",
+        "before": {
+          "collected": true,
+          "generated_at": "2026-09-21T15:56:28.573621+00:00",
+          "series_count": 9
+        },
+        "after": {
+          "collected": true,
+          "generated_at": "2026-09-21T15:56:38.969311+00:00",
+          "series_count": 9
+        }
+      },
+      "status": "measured"
+    },
+    {
+      "test_id": "LOAD-SUSTAINED",
+      "configuration": {
+        "api_base": "http://127.0.0.1:5000/api/v1",
+        "duration_ms": 60000,
+        "deterministic": true,
+        "scenario_count": 3
+      },
+      "concurrency": 25,
+      "duration": 60167,
+      "request_count": 3439,
+      "success_count": 3439,
+      "failure_count": 0,
+      "timeout_count": 0,
+      "cancellation_count": 0,
+      "rate_limited_count": 0,
+      "status_counts": {
+        "200": 3439
+      },
+      "P50": 398.37,
+      "P95": 659.86,
+      "P99": 794.76,
+      "resource_observations": {
+        "process_heap_used_mb_before": 14.81,
+        "process_heap_used_mb_after": 21.73,
+        "process_rss_mb_before": 86.83,
+        "process_rss_mb_after": 106.59
+      },
+      "database_observations": {
+        "source": "backend /health/metrics",
+        "before": {
+          "collected": true,
+          "generated_at": "2026-09-21T15:56:38.973Z",
+          "series_count": 19
+        },
+        "after": {
+          "collected": true,
+          "generated_at": "2026-09-21T15:57:39.129Z",
+          "series_count": 19
+        }
+      },
+      "provider_observations": {
+        "source": "engine /metrics",
+        "before": {
+          "collected": true,
+          "generated_at": "2026-09-21T15:56:38.977445+00:00",
+          "series_count": 9
+        },
+        "after": {
+          "collected": true,
+          "generated_at": "2026-09-21T15:57:39.134040+00:00",
+          "series_count": 9
+        }
+      },
+      "status": "measured"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "decision": "BLOCKED",
+  "freeze_status": "LLM SUBSYSTEM — FREEZE BLOCKED",
+  "verification_timestamp": "2026-09-22T00:00:00+05:30",
+  "call_sites": [
+    {"file": "AIBO-ENGINE-V1.0/src/cognitive/understanding/service.py", "operation": "generate_structured", "gateway": true},
+    {"file": "AIBO-ENGINE-V1.0/src/cognitive/planning/planner.py", "operation": "generate_structured", "gateway": true},
+    {"file": "AIBO-ENGINE-V1.0/src/agents/communication.py", "operation": "generate_text", "gateway": true}
+  ],
+  "production_paths": [
+    "Frontend → Backend canonical /api/v1/engine/orchestrate → Engine /orchestrate",
+    "Legacy Backend /process and /respond routes remain present and require explicit production-mode verification"
+  ],
+  "legacy_paths": ["/api/v1/engine/process", "/api/v1/engine/respond"],
+  "provider_boundary": {"status": "PASS_STATIC", "sdk_locations": ["src/llm/providers/gemini.py", "src/llm/providers/openai.py"]},
+  "model_governance": {"status": "PASS_STATIC", "registry": "AIBO-ENGINE-V1.0/src/config/model_registry.py"},
+  "retry_policy": {"status": "PASS_STATIC_UNRUNTIME_VERIFIED", "owner": "LLMGateway", "global_attempt_budget": true},
+  "fallback_policy": {"status": "PASS_STATIC_UNRUNTIME_VERIFIED", "bounded_by_global_attempt_budget": true},
+  "timeout_policy": {"status": "UNVERIFIED_END_TO_END"},
+  "cancellation_policy": {"status": "UNVERIFIED_END_TO_END"},
+  "security_results": {"provider_override_production_rejection": "FIXED_STATIC", "llm_authorization": "PASS_STATIC"},
+  "prompt_injection_results": {"status": "CONTAINED_BY_UNTRUSTED_OUTPUT_BOUNDARY", "runtime_test": "UNVERIFIED"},
+  "context_isolation_results": {"status": "PASS_STATIC_WITH_SINGLE_WORKER_LIMITATION"},
+  "secret_leakage_results": {"status": "PASS_STATIC_RUNTIME_UNVERIFIED"},
+  "test_results": {"engine_pytest": "NOT_RUN_ENVIRONMENT_ERROR: python.exe logon session unavailable"},
+  "e2e_results": {"status": "NOT_RUN"},
+  "real_provider_verification": {"gemini": "HISTORICAL_ONLY_NOT_REPRODUCED", "openai": "UNVERIFIED"},
+  "known_limitations": [
+    "Canonical production adoption and ORCHESTRATION_MODE require fresh end-to-end verification.",
+    "Cancellation and deadline propagation require fresh runtime tests.",
+    "Engine orchestration state is in-memory and not multi-worker durable."
+  ],
+  "deferred_work": ["Distributed orchestration state", "Streaming responses"],
+  "blockers": [
+    "Fresh full-system verification unavailable in current Python runtime.",
+    "Canonical versus legacy production traffic requires deployment/E2E proof.",
+    "End-to-end cancellation/deadline guarantees remain unverified."
+  ]
+}

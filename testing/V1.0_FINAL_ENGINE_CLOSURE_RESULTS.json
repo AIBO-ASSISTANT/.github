@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "release": "AIBO V1.0",
+  "audit": "final_engine_closure",
+  "status": "COMPLETE_WITH_LIMITATIONS",
+  "decision": {
+    "engine_implementation": "COMPLETE",
+    "engine_freeze": "READY",
+    "release_workspace_freeze": "COMPLETE_WITH_LIMITATIONS",
+    "production_deployment_certification": "NOT_CERTIFIED"
+  },
+  "scope": [
+    "AIBO-ENGINE-V1.0",
+    "AIBO-BACKEND",
+    "AIBO-FRONTEND",
+    "root Docker Compose and release controls",
+    "Phase 0-11 release evidence"
+  ],
+  "findings": [
+    {
+      "id": "FEC-01",
+      "classification": "FIXED",
+      "area": "Engine production security",
+      "finding": "Production settings accepted a wildcard allowed-origin entry.",
+      "resolution": "Production startup now rejects ENGINE_ALLOWED_ORIGINS containing '*'; a regression test covers the fail-closed behavior.",
+      "verification": "Phase 9 governance tests and the full Engine suite passed."
+    },
+    {
+      "id": "FEC-02",
+      "classification": "FIXED",
+      "area": "Compose configuration",
+      "finding": "Compose injected an unused hard-coded PostgreSQL URL although no PostgreSQL service or runtime consumer exists.",
+      "resolution": "Removed the stale POSTGRES_URL injection from root Docker Compose.",
+      "verification": "docker compose config --quiet and the rebuilt stack passed."
+    },
+    {
+      "id": "FEC-03",
+      "classification": "DEFERRED",
+      "area": "Dependency modernization",
+      "finding": "The google-generativeai SDK emits an end-of-life warning; provider migration requires a controlled adapter change.",
+      "reason": "No correctness or security failure was found, and dependency migration is outside this release-freeze scope."
+    },
+    {
+      "id": "FEC-04",
+      "classification": "DEFERRED",
+      "area": "Dependency warnings",
+      "finding": "Starlette/AnyIO and Mongoose emit deprecation warnings during tests.",
+      "reason": "Warnings are non-blocking and all affected tests pass; upgrade work should be isolated from the frozen release."
+    },
+    {
+      "id": "FEC-05",
+      "classification": "LIMITATION",
+      "area": "Repository hygiene",
+      "finding": "The workspace root contains the release Compose/docs but is not itself a valid Git repository; service repositories are clean except for the intentional Engine edits.",
+      "required_action": "Place root deployment and release artifacts under the approved version-control boundary and commit/review the intentional Engine changes before an organizational release freeze."
+    },
+    {
+      "id": "FEC-06",
+      "classification": "LIMITATION",
+      "area": "Production certification",
+      "finding": "No external production environment evidence is available in this workspace.",
+      "required_action": "Certify external data stores, provider connectivity, observability, capacity, DNS/TLS, immutable image digests, canary, and rollback in the target environment."
+    },
+    {
+      "id": "FEC-07",
+      "classification": "UNVERIFIED",
+      "area": "Dependency vulnerability audit",
+      "finding": "npm audit could not reach the registry endpoint from this environment.",
+      "required_action": "Run npm audit --omit=dev --audit-level=high for Backend and Frontend from a network-enabled release workstation and attach redacted output."
+    }
+  ],
+  "verification": {
+    "engine_tests": "502 passed, 0 failed, 2 warnings",
+    "backend_tests": "224 passed, 0 failed, 23 suites",
+    "backend_build": "passed",
+    "frontend_tests": "32 passed, 0 failed, 10 suites",
+    "frontend_build": "passed",
+    "frontend_type_check": "passed",
+    "cross_repository_e2e": "92 passed, 0 failed",
+    "compose_config": "passed",
+    "compose_build": "passed",
+    "compose_runtime": "5 services healthy after startup",
+    "phase11_preflight": "15 passed, 0 blocked or failed",
+    "phase11_smoke": "7 probes passed, 0 failed; authenticated canonical configuration probe deferred in this run",
+    "source_secret_scan": "passed; no high-confidence credential material found in tracked service source",
+    "provider_sdk_boundary": "passed; direct SDK imports remain confined to approved Engine adapters",
+    "service_repository_status": "Backend and Frontend clean; Engine contains only the two intentional closure edits"
+  },
+  "controls_confirmed": [
+    "Backend establishes trusted identity and does not accept client identity spoofing.",
+    "Canonical orchestration and legacy compatibility paths are covered by E2E tests.",
+    "Durable confirmation state, replay protection, cross-user/project isolation, and atomic claims are covered.",
+    "Lifecycle deadlines, cancellation, timeout mutation boundaries, and single-finalization behavior are covered.",
+    "Production deterministic-provider use is rejected by configuration policy.",
+    "Production wildcard CORS is rejected by Engine runtime policy.",
+    "Test-only orchestration routes are not registered in production.",
+    "Compose uses the versioned Engine context and does not override model identity.",
+    "Environment files are ignored and are not copied into images."
+  ],
+  "production_certification_blockers": [
+    "External MongoDB endpoint, TLS, backup/restore, and failover evidence",
+    "External Redis endpoint, TLS, persistence, and failover evidence",
+    "Real provider credential/connectivity and quota evidence",
+    "External logs, metrics, traces, alerts, and on-call ownership",
+    "Capacity, rate-limit, load, and autoscaling approval",
+    "DNS/TLS, immutable image digest, canary, and rollback rehearsal evidence",
+    "Version-control ownership for root release artifacts",
+    "Network-enabled npm vulnerability audit"
+  ],
+  "generated_at": "2026-09-22",
+  "evidence_policy": "No credentials, tokens, or secret values are included in this artifact."
+}

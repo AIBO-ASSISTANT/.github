@@ -33,13 +33,13 @@ graph TD
    - Engine cognitive suite: 606 tests
 2. **Environment Preflight**: Execute `python scripts/phase11_preflight.py` to validate container configurations, network boundaries, and variable schemas.
 3. **Smoke Execution**: Run `scripts/phase11_smoke.ps1` against a candidate staging cluster to verify end-to-end user flows without state corruption.
-4. **Rollback Review**: Confirm that database changes are backward-compatible and rollback steps in [`docs/operations/V1.0_PRODUCTION_ROLLBACK_RUNBOOK.md`](file:///c:/Projects/AIBO_ASSISTANT/docs/operations/V1.0_PRODUCTION_ROLLBACK_RUNBOOK.md) are executable.
+4. **Rollback Review**: Confirm that database changes are backward-compatible and rollback steps in [`../operations/V1.0_PRODUCTION_ROLLBACK_RUNBOOK.md`](../operations/V1.0_PRODUCTION_ROLLBACK_RUNBOOK.md) are executable.
 
 ---
 
 ## Release Notes Specification
 
-Every release tag MUST publish release notes using [`templates/release-notes-template.md`](file:///c:/Projects/AIBO_ASSISTANT/.github/templates/release-notes-template.md) containing:
+Every release tag MUST publish release notes using [`../templates/release-notes-template.md`](../templates/release-notes-template.md) containing:
 - Executive Summary & Version Identifiers
 - Affected Sub-Repositories (`AIBO-BACKEND`, `AIBO-FRONTEND`, `AIBO-ENGINE-V1.0`, `.github`)
 - User-Facing Features & Bug Fixes

@@ -1,0 +1,48 @@
+{
+  "release": "AIBO V1.0",
+  "release_candidate": true,
+  "phase10_status": "PHASE 10 COMPLETE",
+  "verification_timestamp": "2026-09-22",
+  "repositories": {
+    "engine": {"path": "AIBO-ENGINE-V1.0", "branch": "main", "commit": "6f3153794eac50c47a12db98b5193fec2dc279ce"},
+    "backend": {"path": "AIBO-BACKEND", "branch": "main", "commit": "e9b0b4f3b89dcd204875d680aceec4b6945d8b08"},
+    "frontend": {"path": "AIBO-FRONTEND", "branch": "main", "commit": "3bc1421db97febb0d0977c678935bee4a828b5b3"}
+  },
+  "configuration_revision": "Phase 9 model/configuration governance; Engine .env is authoritative for provider/model settings",
+  "primary_provider": "gemini",
+  "primary_model": "gemini-3.6-flash",
+  "fallback_provider": "openai",
+  "fallback_model": "gpt-4o-mini",
+  "orchestration_mode": "legacy default; canonical server-controlled mode available",
+  "legacy_rollback_available": true,
+  "durable_state": "MongoDB authoritative durable confirmation state; atomic claim semantics",
+  "observability": "Health, readiness, metrics, correlation IDs, structured lifecycle evidence, and runbooks present",
+  "security": "Phase 4 security boundary and Phase 5 durable confirmation controls inherited and regression-covered",
+  "llm_gateway": "LLMGateway exclusive production control path; approved adapters only",
+  "model_governance": "Model registry and Pydantic settings validation; deterministic provider test-only",
+  "tests": {
+    "engine": "501 passed / 0 failed / 2 warnings in clean Python 3.13 container",
+    "backend": "224 passed / 0 failed / 23 suites",
+    "frontend": "32 passed / 0 failed / 10 suites",
+    "e2e": "92 passed / 0 failed"
+  },
+  "build": "Backend build passed; exact combined docker compose build passed",
+  "container": "Engine, Backend, Frontend, MongoDB, and Redis built/started successfully; all healthy",
+  "deployment_verification": "PASS for Compose config, clean build, runtime health/readiness/metrics, and restart recovery",
+  "rollback_verification": "PASS via current MIG-13 E2E rollback scenario",
+  "known_warnings": [
+    "Mongoose deprecation warning",
+    "Node experimental type-stripping warning",
+    "Starlette deprecation warning in historical Engine run",
+    "Docker local config permission warning"
+  ],
+  "known_limitations": [
+    "No production traffic or capacity SLA evidence",
+    "No live production traffic or capacity SLA is claimed"
+  ],
+  "deferred_work": [
+    "Provider API-version pinning remains deferred until supported by installed adapters.",
+    "External metrics collector/dashboard/alert-manager infrastructure is outside this release scope.",
+    "Mongoose and Node deprecation cleanup should be handled in a bounded follow-up."
+  ]
+}

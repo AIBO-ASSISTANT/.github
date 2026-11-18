@@ -1,0 +1,38 @@
+{
+  "phase": "5",
+  "title": "Durable Orchestration State, Atomic Confirmation & Distributed Consistency Hardening",
+  "status": "passed",
+  "verifiedAt": "2026-09-21",
+  "baseline": {
+    "engine": "467 passed",
+    "backend": "221 passed",
+    "frontend": "30 passed",
+    "e2e": "55 passed"
+  },
+  "scenarios": [
+    {"id": "STATE-01", "scenario": "Durable cross-instance confirmation", "expected": "One durable pending record is recovered and confirmed", "actual": "PASS", "status": "passed"},
+    {"id": "STATE-02", "scenario": "Confirmation survives engine restart", "expected": "Pending confirmation remains recoverable after restart", "actual": "PASS", "status": "passed"},
+    {"id": "STATE-03", "scenario": "Atomic concurrent confirmation claim", "expected": "10 attempts produce exactly one winner", "actual": "PASS", "status": "passed"},
+    {"id": "STATE-04", "scenario": "Durable replay", "expected": "Second use is rejected", "actual": "PASS", "status": "passed"},
+    {"id": "STATE-05", "scenario": "Expired durable confirmation", "expected": "Expired record cannot execute", "actual": "PASS", "status": "passed"},
+    {"id": "STATE-06", "scenario": "Cross-user durable confirmation", "expected": "Different user is rejected", "actual": "PASS", "status": "passed"},
+    {"id": "STATE-07", "scenario": "Cross-project durable confirmation", "expected": "Different project is rejected", "actual": "PASS", "status": "passed"},
+    {"id": "STATE-08", "scenario": "Tampered durable action", "expected": "Action-ID tampering is rejected", "actual": "PASS", "status": "passed"},
+    {"id": "STATE-09", "scenario": "Duplicate pending request idempotency", "expected": "Retry recovers the same durable record and token", "actual": "PASS", "status": "passed"}
+  ],
+  "implementation": {
+    "persistentStore": "Existing backend MongoDB",
+    "engineStore": "DurableOrchestrationStateStore when ENGINE_DURABLE_STATE_ENABLED=true",
+    "tokenStorage": "SHA-256 digest in backend; raw token is not returned by state API",
+    "atomicClaim": "MongoDB conditional findOneAndUpdate from PENDING to EXECUTING",
+    "failureMode": "DURABLE_STATE_UNAVAILABLE; no stale in-memory fallback"
+  },
+  "verification": {
+    "backendBuild": "passed",
+    "backendSecurityUnitTests": "9 passed",
+    "engineFullSuite": "467 passed, 1 warning",
+    "backendFullSuite": "221 passed",
+    "frontendSuite": "30 passed",
+    "cumulativeE2E": "55 passed"
+  }
+}

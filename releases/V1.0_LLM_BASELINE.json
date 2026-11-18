@@ -1,0 +1,230 @@
+{
+  "baseline_version": "V1.0-PHASE-0",
+  "timestamp": "2026-09-21T10:17:00+05:30",
+  "host_os": "Windows 11 Enterprise (10.0.26100 / 23H2)",
+  "workspace_root": "C:\\Projects\\AIBO_ASSISTANT",
+  "principle": "Observe -> Inventory -> Execute -> Record -> Verify -> Freeze",
+  "repositories": [
+    {
+      "name": "AIBO-FRONTEND",
+      "path": "C:\\Projects\\AIBO_ASSISTANT\\AIBO-FRONTEND",
+      "remote": "https://github.com/AIBO-ASSISTANT/AIBO-FRONTEND.git",
+      "role": "Frontend Client UI"
+    },
+    {
+      "name": "AIBO-BACKEND",
+      "path": "C:\\Projects\\AIBO_ASSISTANT\\AIBO-BACKEND",
+      "remote": "https://github.com/AIBO-ASSISTANT/AIBO-BACKEND.git",
+      "role": "Backend Application Server & Persistence"
+    },
+    {
+      "name": "AIBO-ENGINE-V1.0",
+      "path": "C:\\Projects\\AIBO_ASSISTANT\\AIBO-ENGINE-V1.0",
+      "remote": "https://github.com/AIBO-ASSISTANT/AIBO-ENGINE-V1.0.git",
+      "role": "Cognitive AI Brain & LLM Gateway"
+    }
+  ],
+  "git": {
+    "AIBO-FRONTEND": {
+      "branch": "main",
+      "head_commit": "b8ebd8ab7aa772bc61c5ca6922b75079cdcd2b3e",
+      "status": "CLEAN",
+      "latest_commit_message": "fixes",
+      "latest_commit_date": "Sun Sep 20 17:35:47 2026 +0530"
+    },
+    "AIBO-BACKEND": {
+      "branch": "main",
+      "head_commit": "ab17a9d58d692d2c44e3df117f710f5b05fd59fb",
+      "status": "CLEAN",
+      "latest_commit_message": "feat: add environment validation schema and engine service",
+      "latest_commit_date": "Mon Sep 21 10:02:08 2026 +0530"
+    },
+    "AIBO-ENGINE-V1.0": {
+      "branch": "main",
+      "head_commit": "0cf33ab255fdb835117b9d68d56a95cab88bb7c9",
+      "status": "CLEAN",
+      "latest_commit_message": "feat: initialize AIBO engine core API, configuration, LLM gateway, and tests",
+      "latest_commit_date": "Mon Sep 21 10:02:24 2026 +0530"
+    }
+  },
+  "runtime": {
+    "node_version": "v22.17.0",
+    "npm_version": "10.9.2",
+    "python_version": "3.13.14",
+    "pip_version": "25.0.1",
+    "pytest_version": "9.1.1",
+    "jest_version": "30.4.2",
+    "vite_version": "8.0.16"
+  },
+  "dependencies": {
+    "engine": {
+      "fastapi": "0.115.12",
+      "uvicorn": "0.34.0",
+      "pydantic": "2.11.2",
+      "pydantic-settings": "2.15.0",
+      "google-generativeai": "0.8.4",
+      "openai": "3.16.2",
+      "httpx": "0.28.1",
+      "structlog": "26.1.0",
+      "pytest": "9.1.1"
+    },
+    "backend": {
+      "express": "5.2.1",
+      "mongoose": "9.8.0",
+      "typescript": "6.0.3",
+      "zod": "4.4.3",
+      "ioredis": "5.11.1",
+      "bullmq": "5.78.1",
+      "jsonwebtoken": "9.0.3",
+      "bcryptjs": "3.0.3",
+      "socket.io": "4.8.3",
+      "pino": "10.3.1"
+    },
+    "frontend": {
+      "react": "19.2.5",
+      "react-dom": "19.2.5",
+      "zustand": "5.0.15",
+      "axios": "1.19.0",
+      "react-router-dom": "7.18.2",
+      "recharts": "3.10.1",
+      "socket.io-client": "4.8.3"
+    }
+  },
+  "models": {
+    "primary_model": "gemini-3.6-flash",
+    "fallback_model": "gpt-4o-mini",
+    "primary_provider": "gemini",
+    "fallback_provider": "openai",
+    "active_call_sites": [
+      {
+        "component": "UnderstandingService",
+        "file": "src/cognitive/understanding/service.py",
+        "line": 283,
+        "method": "llm_gateway.generate_structured",
+        "model": "gemini-3.6-flash",
+        "endpoint": "POST /ai-engine/analyze"
+      },
+      {
+        "component": "CommunicationAgent",
+        "file": "src/agents/communication.py",
+        "line": 98,
+        "method": "llm_gateway.generate_text",
+        "model": "gemini-3.6-flash",
+        "endpoint": "POST /response-engine/respond"
+      },
+      {
+        "component": "PlanningAgent",
+        "file": "src/cognitive/planning/planner.py",
+        "line": 145,
+        "method": "llm_gateway.generate_structured",
+        "model": "gemini-3.6-flash",
+        "endpoint": "POST /orchestrate"
+      }
+    ]
+  },
+  "gateway": {
+    "entry_point": "src/llm/gateway.py:LLMGateway",
+    "max_provider_attempts": 3,
+    "default_max_retries": 2,
+    "retry_base_delay_seconds": 0.5,
+    "quota_exhausted_fail_fast": true,
+    "silent_mock_prohibited": true
+  },
+  "timeouts": {
+    "frontend_axios_timeout_ms": 10000,
+    "backend_engine_timeout_ms": 35000,
+    "engine_model_timeout_seconds": 30.0,
+    "engine_backend_timeout_seconds": 10.0,
+    "confirmation_ttl_seconds": 300.0,
+    "timeout_inversion_detected": true
+  },
+  "retries": {
+    "frontend": "401 auth token refresh only (max 1)",
+    "backend": "0 retries to Engine",
+    "engine": "max 2 retries within provider for 500/503/timeout/network, budget <= 3"
+  },
+  "fallbacks": {
+    "intra_provider_fallback": "None (disabled)",
+    "cross_provider_fallback": "gemini -> openai (if ENGINE_OPENAI_API_KEY set)",
+    "quota_exhausted_policy": "Fails fast, skips same-key candidates, falls back across failure domains"
+  },
+  "tests": {
+    "engine": {
+      "runner": "pytest",
+      "total": 408,
+      "passed": 408,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 5.86
+    },
+    "backend": {
+      "runner": "jest",
+      "total": 207,
+      "passed": 207,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 57.70,
+      "warnings": "7 Mongoose findOneAndUpdate new option deprecation warnings"
+    },
+    "frontend": {
+      "runner": "node --test",
+      "total": 30,
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 0.44,
+      "warnings": "Node experimental type stripping warning"
+    },
+    "aggregate": {
+      "total": 645,
+      "passed": 645,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "environment": {
+    "AIBO-ENGINE-V1.0": {
+      "ENGINE_HOST": { "present": true },
+      "ENGINE_PORT": { "present": true },
+      "ENGINE_LOG_LEVEL": { "present": true },
+      "ENGINE_SECRET": { "present": true },
+      "ENGINE_ALLOWED_ORIGINS": { "present": true },
+      "ENGINE_MODEL_PROVIDER": { "present": true },
+      "ENGINE_MODEL_NAME": { "present": true },
+      "ENGINE_MODEL_ENABLED": { "present": true },
+      "ENGINE_MODEL_TIMEOUT_SECONDS": { "present": true },
+      "ENGINE_LLM_DISAMBIGUATION_ENABLED": { "present": true },
+      "ENGINE_GEMINI_API_KEY": { "present": true },
+      "ENGINE_UNDERSTANDING_GEMINI_API_KEY": { "present": true },
+      "ENGINE_RESPONSE_GEMINI_API_KEY": { "present": true },
+      "ENGINE_OPENAI_API_KEY": { "present": true },
+      "ENGINE_BACKEND_BASE_URL": { "present": true },
+      "ENGINE_BACKEND_TIMEOUT_SECONDS": { "present": true },
+      "ENGINE_MAX_USER_MESSAGE_LENGTH": { "present": true },
+      "ENGINE_CONFIRMATION_TTL_SECONDS": { "present": true }
+    },
+    "AIBO-BACKEND": {
+      "NODE_ENV": { "present": true },
+      "PORT": { "present": true },
+      "MONGO_URI": { "present": true },
+      "POSTGRES_URL": { "present": true },
+      "REDIS_URL": { "present": true },
+      "JWT_SECRET": { "present": true },
+      "ENGINE_BASE_URL": { "present": true },
+      "ENGINE_TIMEOUT": { "present": true },
+      "ENGINE_SECRET": { "present": true },
+      "CORS_ORIGIN": { "present": true }
+    },
+    "AIBO-FRONTEND": {
+      "VITE_APP_NAME": { "present": true },
+      "VITE_API_BASE_URL": { "present": true },
+      "VITE_REALTIME_URL": { "present": true }
+    }
+  },
+  "acceptance_gate": {
+    "status": "PASS",
+    "production_code_changed": false,
+    "tests_altered": false,
+    "reproducible": true
+  }
+}

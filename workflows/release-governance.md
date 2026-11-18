@@ -28,10 +28,10 @@ graph LR
    - Engine Pytest suite (606 tests)
 3. **Preflight Audit**: Release engineers run `python scripts/phase11_preflight.py` to verify container configurations, environment variables, and network topologies.
 4. **Smoke Scenario Execution**: Automated smoke testing runs `scripts/phase11_smoke.ps1` against a candidate staging cluster to verify end-to-end user workflows without state corruption.
-5. **Tagging & Documentation**: Release tags (`v1.0.0`, etc.) are minted with corresponding release notes formatted according to [`templates/release-notes-template.md`](file:///c:/Projects/AIBO_ASSISTANT/.github/templates/release-notes-template.md).
+5. **Tagging & Documentation**: Release tags (`v1.0.0`, etc.) are minted with corresponding release notes formatted according to [`../templates/release-notes-template.md`](../templates/release-notes-template.md).
 
 ---
 
 ## Rollback Readiness Requirement
 
-No release may be deployed to production without an established rollback plan matching [`docs/operations/V1.0_PRODUCTION_ROLLBACK_RUNBOOK.md`](file:///c:/Projects/AIBO_ASSISTANT/docs/operations/V1.0_PRODUCTION_ROLLBACK_RUNBOOK.md). Database schema changes must remain backward-compatible with N-1 software versions to permit instantaneous rollback without data loss.
+No release may be deployed to production without an established rollback plan matching [`../operations/V1.0_PRODUCTION_ROLLBACK_RUNBOOK.md`](../operations/V1.0_PRODUCTION_ROLLBACK_RUNBOOK.md). Database schema changes must remain backward-compatible with N-1 software versions to permit instantaneous rollback without data loss.

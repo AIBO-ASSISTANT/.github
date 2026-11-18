@@ -6,12 +6,12 @@ This directory defines the operational standards, telemetry protocols, health pr
 
 ## Observability Architecture
 
-AIBO Assistant V1.0 implements a unified observability contract governed by [`docs/operations/V1.0_OBSERVABILITY.md`](file:///c:/Projects/AIBO_ASSISTANT/docs/operations/V1.0_OBSERVABILITY.md):
+AIBO Assistant V1.0 implements a unified observability contract governed by [`../operations/V1.0_OBSERVABILITY.md`](../operations/V1.0_OBSERVABILITY.md):
 - **Structured JSON Logging**: Pino (Backend) and Structlog (Engine) with standardized event vocabulary and automatic PII/credential redaction.
 - **Request Correlation**: End-to-end tracing via `X-Request-Id` and `correlation_id` across browser, backend, and engine layers.
 - **Health & Readiness Probes**: Multi-tier probes (`/live`, `/ready`, `/dependencies`, `/metrics`) preventing premature traffic routing.
 - **In-Process Telemetry**: Bounded in-memory counters and latency percentiles (P50, P95, P99) exposed for scraping without external dependencies.
-- **Production Runbooks**: Complete operational guides in [`docs/operations/`](file:///c:/Projects/AIBO_ASSISTANT/docs/operations/) for rollout, incident response, rollback, and production readiness.
+- **Production Runbooks**: Complete operational guides in [`../operations/`](../operations/README.md) for rollout, incident response, rollback, and production readiness.
 
 ---
 

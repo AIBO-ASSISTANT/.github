@@ -1,0 +1,31 @@
+{
+  "phase": "7",
+  "status": "COMPLETE",
+  "timestamp": "2026-09-21",
+  "failure_injection": {
+    "llm_timeout": "PASS_E2E_17",
+    "llm_provider_failure": "PASS_E2E_16",
+    "llm_rate_limit": "PASS_E2E_18",
+    "llm_service_unavailable": "PASS_E2E_19",
+    "mongo_unavailable": "PASS_MEASURED_READINESS_503_AND_RECOVERY_200",
+    "engine_unavailable": "PASS_MEASURED_READINESS_503_AND_RECOVERY_200",
+    "deadline_expiration": "PASS_E2E_23_TO_27",
+    "client_disconnect": "PASS_E2E_28_AND_MIG_10"
+  },
+  "recovery": "PASS_ENGINE_BACKEND_MONGODB_READINESS_RECOVERY",
+  "restart": {
+    "engine": "PASS_MEASURED_AND_E2E_STATE_02",
+    "backend": "PASS_MEASURED",
+    "durable_confirmation": "PASS_E2E_STATE_02"
+  },
+  "concurrency_and_state_safety": "PASS_E2E_STATE_03_STATE_09_MIG_19_MIG_20",
+  "resource_stability": "PASS_60_SECOND_SUSTAINED_25_CONCURRENCY_3439_SUCCESS_0_FAILURE",
+  "rollback": "PASS_MEASURED_COMPOSE_CANONICAL_TO_LEGACY",
+  "drills": {
+    "engine_stop": { "backend_readiness_during_failure": 503, "backend_readiness_after_recovery": 200 },
+    "backend_restart": { "backend_readiness_after_recovery": 200 },
+    "mongodb_stop": { "backend_readiness_during_failure": 503, "backend_readiness_after_recovery": 200 },
+    "canonical_to_legacy": { "mode_before": "canonical", "mode_after": "legacy", "legacy_endpoint_after_rollback": 200 }
+  },
+  "scope_note": "Measurements are local deterministic acceptance evidence; they are not a production capacity claim."
+}

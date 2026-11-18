@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "phase": "11",
+  "status": "PASS_WITH_LIMITATION",
+  "scope": "local Compose staging-equivalent stack",
+  "probes": {
+    "frontend_root": 200,
+    "backend_live": 200,
+    "backend_ready": 200,
+    "backend_metrics": 200,
+    "engine_health": 200,
+    "engine_ready": 200,
+    "engine_metrics": 200,
+    "authenticated_canonical_config": 200
+  },
+  "reason": "All local Compose probes, including authenticated canonical configuration, passed. This is localhost evidence and does not certify an external production environment.",
+  "local_smoke": "passed via scripts/phase11_smoke.ps1",
+  "secret_output": false,
+  "verified_command": ".\\scripts\\phase11_smoke.ps1 -AccessToken <short-lived-local-token>",
+  "operator_command": ".\\scripts\\phase11_smoke.ps1 -BackendBaseUrl https://<host>/api/v1 -EngineBaseUrl https://<engine-host> -FrontendBaseUrl https://<host>/ -AccessToken <short-lived-production-token>"
+}

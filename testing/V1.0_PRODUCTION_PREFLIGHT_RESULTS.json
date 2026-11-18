@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "phase": "11",
+  "tool": "scripts/phase11_preflight.py",
+  "status": "PASS",
+  "static_controls": "14 passed, 0 failed",
+  "source_secret_scan": "passed; no high-confidence credential material found",
+  "runtime_configuration": "passed; root, backend, and Engine env files satisfy the production policy checks",
+  "runtime_failed_controls": [],
+  "fail_closed": true,
+  "reason": "The fail-closed preflight completed with 15 passed checks and no blocked or failed controls.",
+  "secret_output": false,
+  "verified_command": "docker run --rm -v C:\\Projects\\AIBO_ASSISTANT:/workspace -w /workspace aibo_assistant-aibo-engine:latest python scripts/phase11_preflight.py --production-env .env --production-env AIBO-BACKEND/.env --production-env AIBO-ENGINE-V1.0/.env --json"
+}

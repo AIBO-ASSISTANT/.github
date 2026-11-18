@@ -4,7 +4,7 @@
 
 AIBO Assistant enforces structured JSON logging across all backend and cognitive engine services to guarantee traceability, ease troubleshooting, and prevent sensitive data leakage.
 
-Logging practices adhere to the authoritative [V1.0 Observability Contract](file:///c:/Projects/AIBO_ASSISTANT/docs/operations/V1.0_OBSERVABILITY.md).
+Logging practices adhere to the authoritative [V1.0 Observability Contract](../operations/V1.0_OBSERVABILITY.md).
 
 ---
 
