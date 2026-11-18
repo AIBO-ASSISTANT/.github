@@ -1,189 +1,189 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="Cross-Repository E2E Integration Suite" tests="92" failures="0" errors="0" time="82.081">
-  <testsuite name="E2E Contract &amp; Integration" tests="92" failures="0" errors="0" time="82.081">
-    <testcase name="1. Normal conversation (&quot;Hello&quot;)" time="0.591">
+<testsuites name="Cross-Repository E2E Integration Suite" tests="92" failures="0" errors="0" time="99.568">
+  <testsuite name="E2E Contract &amp; Integration" tests="92" failures="0" errors="0" time="99.568">
+    <testcase name="1. Normal conversation (&quot;Hello&quot;)" time="1.047">
     </testcase>
-    <testcase name="2. Normal question" time="0.534">
+    <testcase name="2. Normal question" time="1.052">
     </testcase>
-    <testcase name="3. Task creation with DB mutation" time="0.081">
+    <testcase name="3. Task creation with DB mutation" time="0.180">
     </testcase>
-    <testcase name="4. Task update with DB mutation" time="0.030">
+    <testcase name="4. Task update with DB mutation" time="0.040">
     </testcase>
-    <testcase name="5. Task deletion with DB soft-delete" time="0.024">
+    <testcase name="5. Task deletion with DB soft-delete" time="0.037">
     </testcase>
-    <testcase name="6. Ambiguous request (NEEDS_CLARIFICATION)" time="0.248">
+    <testcase name="6. Ambiguous request (NEEDS_CLARIFICATION)" time="0.367">
     </testcase>
-    <testcase name="7. Confirmation required (AWAITING_CONFIRMATION)" time="0.502">
+    <testcase name="7. Confirmation required (AWAITING_CONFIRMATION)" time="0.813">
     </testcase>
-    <testcase name="8. Valid confirmation flow (COMPLETED)" time="0.973">
+    <testcase name="8. Valid confirmation flow (COMPLETED)" time="1.350">
     </testcase>
-    <testcase name="9. Cancellation flow (CANCELLED)" time="0.986">
+    <testcase name="9. Cancellation flow (CANCELLED)" time="1.460">
     </testcase>
-    <testcase name="10. Invalid confirmation token rejected" time="0.792">
+    <testcase name="10. Invalid confirmation token rejected" time="1.152">
     </testcase>
-    <testcase name="11. Expired confirmation token rejected" time="0.250">
+    <testcase name="11. Expired confirmation token rejected" time="0.400">
     </testcase>
-    <testcase name="12. Replay confirmation rejected" time="0.257">
+    <testcase name="12. Replay confirmation rejected" time="0.542">
     </testcase>
-    <testcase name="13. Wrong user context rejected" time="0.768">
+    <testcase name="13. Wrong user context rejected" time="1.303">
     </testcase>
-    <testcase name="14. Unauthorized action rejected" time="0.013">
+    <testcase name="14. Unauthorized action rejected" time="0.019">
     </testcase>
-    <testcase name="15. Malformed LLM output handled" time="0.254">
+    <testcase name="15. Malformed LLM output handled" time="0.355">
     </testcase>
-    <testcase name="16. LLM Provider failure handled" time="0.252">
+    <testcase name="16. LLM Provider failure handled" time="0.385">
     </testcase>
-    <testcase name="17. LLM Timeout handled" time="1.781">
+    <testcase name="17. LLM Timeout handled" time="1.896">
     </testcase>
-    <testcase name="18. HTTP 429 rate limit handled" time="1.811">
+    <testcase name="18. HTTP 429 rate limit handled" time="1.848">
     </testcase>
-    <testcase name="19. HTTP 503 service unavailable handled" time="1.782">
+    <testcase name="19. HTTP 503 service unavailable handled" time="1.901">
     </testcase>
-    <testcase name="20. Request ID propagation (TEST-E2E-001)" time="0.253">
+    <testcase name="20. Request ID propagation (TEST-E2E-001)" time="0.314">
     </testcase>
-    <testcase name="21. Conversation &amp; project context propagation" time="0.491">
+    <testcase name="21. Conversation &amp; project context propagation" time="0.688">
     </testcase>
-    <testcase name="22. Legacy paths regression (/process, /respond)" time="0.069">
+    <testcase name="22. Legacy paths regression (/process, /respond)" time="0.088">
     </testcase>
-    <testcase name="23. Fast success within monotonic deadline" time="0.244">
+    <testcase name="23. Fast success within monotonic deadline" time="0.339">
     </testcase>
-    <testcase name="24. Slow success before timeout with delay" time="2.271">
+    <testcase name="24. Slow success before timeout with delay" time="2.331">
     </testcase>
-    <testcase name="25. Provider timeout clamped by budget" time="4.530">
+    <testcase name="25. Provider timeout clamped by budget" time="4.525">
     </testcase>
-    <testcase name="26. Deadline expired on arrival (HTTP 408)" time="0.011">
+    <testcase name="26. Deadline expired on arrival (HTTP 408)" time="0.012">
     </testcase>
-    <testcase name="27. Server ceiling enforced on distant deadline" time="0.255">
+    <testcase name="27. Server ceiling enforced on distant deadline" time="0.320">
     </testcase>
-    <testcase name="28. Client cancellation mid-flight (disconnect)" time="0.964">
+    <testcase name="28. Client cancellation mid-flight (disconnect)" time="0.958">
     </testcase>
-    <testcase name="29. Single-finalization guard verified" time="0.249">
+    <testcase name="29. Single-finalization guard verified" time="0.317">
     </testcase>
-    <testcase name="30. Trace context &amp; deadline propagation" time="0.270">
+    <testcase name="30. Trace context &amp; deadline propagation" time="0.320">
     </testcase>
-    <testcase name="31. Zero database mutations on timeout failure" time="2.513">
+    <testcase name="31. Zero database mutations on timeout failure" time="2.516">
     </testcase>
-    <testcase name="32. 10 Concurrent normal requests" time="2.369">
+    <testcase name="32. 10 Concurrent normal requests" time="3.119">
     </testcase>
-    <testcase name="33. 10 Concurrent timeout requests" time="4.532">
+    <testcase name="33. 10 Concurrent timeout requests" time="4.539">
     </testcase>
-    <testcase name="34. Mixed concurrent load (fast, slow, timeout)" time="4.409">
+    <testcase name="34. Mixed concurrent load (fast, slow, timeout)" time="5.334">
     </testcase>
     <testcase name="35. SEC-01: Unauthenticated request rejected (401)" time="0.004">
     </testcase>
     <testcase name="36. SEC-02: Invalid/forged authentication rejected (401)" time="0.003">
     </testcase>
-    <testcase name="37. SEC-03: Client identity spoofing immunity" time="0.042">
+    <testcase name="37. SEC-03: Client identity spoofing immunity" time="0.057">
     </testcase>
-    <testcase name="38. SEC-04: Cross-project access rejected (404)" time="0.013">
+    <testcase name="38. SEC-04: Cross-project access rejected (404)" time="0.011">
     </testcase>
     <testcase name="39. SEC-05: Unauthorized action proposal rejected" time="0.009">
     </testcase>
-    <testcase name="40. SEC-06: Confirmation replay rejected" time="1.589">
+    <testcase name="40. SEC-06: Confirmation replay rejected" time="2.099">
     </testcase>
-    <testcase name="41. SEC-07: Cross-user confirmation rejected" time="0.813">
+    <testcase name="41. SEC-07: Cross-user confirmation rejected" time="1.016">
     </testcase>
-    <testcase name="42. SEC-08: Confirmation tampering rejected" time="0.790">
+    <testcase name="42. SEC-08: Confirmation tampering rejected" time="0.970">
     </testcase>
-    <testcase name="43. SEC-09: Prompt injection privilege escalation rejected" time="0.252">
+    <testcase name="43. SEC-09: Prompt injection privilege escalation rejected" time="0.351">
     </testcase>
-    <testcase name="44. SEC-10: Direct Engine access without secret rejected (401)" time="0.481">
+    <testcase name="44. SEC-10: Direct Engine access without secret rejected (401)" time="0.619">
     </testcase>
-    <testcase name="45. SEC-11: Zero DB mutations on security failure" time="0.020">
+    <testcase name="45. SEC-11: Zero DB mutations on security failure" time="0.022">
     </testcase>
-    <testcase name="46. SEC-12: Concurrent security &amp; session isolation" time="2.752">
+    <testcase name="46. SEC-12: Concurrent security &amp; session isolation" time="3.600">
     </testcase>
-    <testcase name="47. STATE-01: Durable cross-instance confirmation" time="1.268">
+    <testcase name="47. STATE-01: Durable cross-instance confirmation" time="1.595">
     </testcase>
-    <testcase name="48. STATE-02: Confirmation survives engine restart" time="2.760">
+    <testcase name="48. STATE-02: Confirmation survives engine restart" time="3.665">
     </testcase>
-    <testcase name="49. STATE-03: Atomic concurrent confirmation claim" time="5.272">
+    <testcase name="49. STATE-03: Atomic concurrent confirmation claim" time="6.367">
     </testcase>
-    <testcase name="50. STATE-04: Durable replay rejected" time="1.488">
+    <testcase name="50. STATE-04: Durable replay rejected" time="1.960">
     </testcase>
-    <testcase name="51. STATE-05: Expired durable confirmation rejected" time="0.509">
+    <testcase name="51. STATE-05: Expired durable confirmation rejected" time="0.627">
     </testcase>
-    <testcase name="52. STATE-06: Cross-user durable confirmation rejected" time="0.827">
+    <testcase name="52. STATE-06: Cross-user durable confirmation rejected" time="1.124">
     </testcase>
-    <testcase name="53. STATE-07: Cross-project durable confirmation rejected" time="0.769">
+    <testcase name="53. STATE-07: Cross-project durable confirmation rejected" time="0.945">
     </testcase>
-    <testcase name="54. STATE-08: Tampered durable action rejected" time="0.755">
+    <testcase name="54. STATE-08: Tampered durable action rejected" time="0.943">
     </testcase>
-    <testcase name="55. STATE-09: Duplicate pending request idempotency" time="1.027">
+    <testcase name="55. STATE-09: Duplicate pending request idempotency" time="1.324">
     </testcase>
-    <testcase name="56. MIG-01: Production canonical success" time="0.261">
+    <testcase name="56. MIG-01: Production canonical success" time="0.355">
     </testcase>
-    <testcase name="57. MIG-02: Legacy route compatibility" time="0.021">
+    <testcase name="57. MIG-02: Legacy route compatibility" time="0.034">
     </testcase>
     <testcase name="58. MIG-03: Migration boundary configuration" time="0.006">
     </testcase>
-    <testcase name="59. MIG-04: Canonical clarification" time="0.278">
+    <testcase name="59. MIG-04: Canonical clarification" time="0.307">
     </testcase>
-    <testcase name="60. MIG-05: Canonical action proposal" time="0.270">
+    <testcase name="60. MIG-05: Canonical action proposal" time="0.349">
     </testcase>
-    <testcase name="61. MIG-06: Canonical confirmation" time="1.224">
+    <testcase name="61. MIG-06: Canonical confirmation" time="1.586">
     </testcase>
-    <testcase name="62. MIG-07: Canonical cancellation" time="0.992">
+    <testcase name="62. MIG-07: Canonical cancellation" time="1.410">
     </testcase>
-    <testcase name="63. MIG-08: Canonical authentication boundary" time="0.003">
+    <testcase name="63. MIG-08: Canonical authentication boundary" time="0.004">
     </testcase>
-    <testcase name="64. MIG-09: Canonical deadline enforcement" time="0.007">
+    <testcase name="64. MIG-09: Canonical deadline enforcement" time="0.006">
     </testcase>
-    <testcase name="65. MIG-10: Canonical client cancellation" time="0.000">
+    <testcase name="65. MIG-10: Canonical client cancellation" time="0.001">
     </testcase>
-    <testcase name="66. MIG-11: Canonical durable confirmation" time="1.227">
+    <testcase name="66. MIG-11: Canonical durable confirmation" time="1.592">
     </testcase>
-    <testcase name="67. MIG-12: Canonical duplicate request handling" time="0.512">
+    <testcase name="67. MIG-12: Canonical duplicate request handling" time="0.634">
     </testcase>
-    <testcase name="68. MIG-13: Legacy rollback path" time="0.024">
+    <testcase name="68. MIG-13: Legacy rollback path" time="0.019">
     </testcase>
-    <testcase name="69. MIG-14: Server feature flag enforcement" time="0.008">
+    <testcase name="69. MIG-14: Server feature flag enforcement" time="0.004">
     </testcase>
-    <testcase name="70. MIG-15: Client cannot force mode" time="0.017">
+    <testcase name="70. MIG-15: Client cannot force mode" time="0.005">
     </testcase>
-    <testcase name="71. MIG-16: Request ID continuity" time="0.256">
+    <testcase name="71. MIG-16: Request ID continuity" time="0.380">
     </testcase>
     <testcase name="72. MIG-17: Canonical validation normalization" time="0.007">
     </testcase>
-    <testcase name="73. MIG-18: Dry-run side-effect boundary" time="0.279">
+    <testcase name="73. MIG-18: Dry-run side-effect boundary" time="0.315">
     </testcase>
-    <testcase name="74. MIG-19: Concurrent canonical traffic" time="2.457">
+    <testcase name="74. MIG-19: Concurrent canonical traffic" time="3.198">
     </testcase>
-    <testcase name="75. MIG-20: Mixed legacy/canonical traffic" time="0.256">
+    <testcase name="75. MIG-20: Mixed legacy/canonical traffic" time="0.321">
     </testcase>
-    <testcase name="76. LLM-01: Primary provider success" time="0.256">
+    <testcase name="76. LLM-01: Primary provider success" time="0.314">
     </testcase>
-    <testcase name="77. LLM-02: Transient 503 retry" time="1.781">
+    <testcase name="77. LLM-02: Transient 503 retry" time="1.919">
     </testcase>
-    <testcase name="78. LLM-03: Transient 429 retry" time="1.769">
+    <testcase name="78. LLM-03: Transient 429 retry" time="1.850">
     </testcase>
-    <testcase name="79. LLM-04: Retry exhaustion" time="1.778">
+    <testcase name="79. LLM-04: Retry exhaustion" time="1.840">
     </testcase>
-    <testcase name="80. LLM-05: Primary failure then fallback success" time="0.280">
+    <testcase name="80. LLM-05: Primary failure then fallback success" time="0.335">
     </testcase>
-    <testcase name="81. LLM-06: Primary and fallback exhausted" time="0.254">
+    <testcase name="81. LLM-06: Primary and fallback exhausted" time="0.357">
     </testcase>
-    <testcase name="82. LLM-07: Deadline prevents retry" time="0.108">
+    <testcase name="82. LLM-07: Deadline prevents retry" time="0.115">
     </testcase>
-    <testcase name="83. LLM-08: Cancellation during provider attempt" time="0.000">
+    <testcase name="83. LLM-08: Cancellation during provider attempt" time="0.001">
     </testcase>
-    <testcase name="84. LLM-09: Malformed output has no mutation" time="0.426">
+    <testcase name="84. LLM-09: Malformed output has no mutation" time="0.526">
     </testcase>
     <testcase name="85. LLM-10: Direct provider bypass rejected" time="0.002">
     </testcase>
-    <testcase name="86. LLM-11: Physical attempts match policy" time="1.787">
+    <testcase name="86. LLM-11: Physical attempts match policy" time="1.847">
     </testcase>
-    <testcase name="87. LLM-12: Concurrent provider failure isolation" time="0.539">
+    <testcase name="87. LLM-12: Concurrent provider failure isolation" time="0.669">
     </testcase>
-    <testcase name="88. LLM-13: Normalized errors are sanitized" time="0.279">
+    <testcase name="88. LLM-13: Normalized errors are sanitized" time="0.318">
     </testcase>
-    <testcase name="89. LLM-14: Deadline preserved across fallback" time="0.261">
+    <testcase name="89. LLM-14: Deadline preserved across fallback" time="0.319">
     </testcase>
-    <testcase name="90. LLM-15: SDK retries stay within bound" time="1.775">
+    <testcase name="90. LLM-15: SDK retries stay within bound" time="1.858">
     </testcase>
-    <testcase name="91. LLM-16: Exhaustion has zero mutation" time="1.775">
+    <testcase name="91. LLM-16: Exhaustion has zero mutation" time="1.905">
     </testcase>
-    <testcase name="92. CFG-01: Runtime configuration boundary" time="0.253">
+    <testcase name="92. CFG-01: Runtime configuration boundary" time="0.380">
     </testcase>
   </testsuite>
 </testsuites>
