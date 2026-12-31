@@ -17,7 +17,7 @@ on:
         options:
           - AIBO-BACKEND
           - AIBO-FRONTEND
-          - AIBO-ENGINE
+          - AIBO-ENGINE-V1.0
           - .github
 
 jobs:
