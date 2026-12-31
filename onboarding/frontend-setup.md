@@ -36,7 +36,7 @@ The frontend client serves on `http://localhost:8080` (or `http://localhost:5173
 | :--- | :--- | :--- |
 | `npm run dev` | `vite` | Starts Vite local development server with HMR. |
 | `npm run build` | `vite build` | Compiles and tree-shakes production bundle into `dist/`. |
-| `npm test` | Unit + Vitest | Runs all 87 tests (32 unit tests + 55 component tests). |
+| `npm test` | Unit + Vitest | Runs `64` unit tests + `164` component tests (`main` CI). |
 | `npm run test:unit` | `node --test ...` | Runs fast native Node type-stripped unit tests. |
 | `npm run test:component` | `vitest run` | Runs DOM-based React component suites. |
 | `npm run type-check` | `tsc --noEmit` | Verifies TypeScript types with zero emission. |
@@ -50,7 +50,7 @@ The frontend client serves on `http://localhost:8080` (or `http://localhost:5173
 - **Scheduler**: Full calendar views (day, week, month), slot booking, conflict warning modals.
 - **Project Manager**: Dynamic Kanban boards, custom columns, drag-and-drop task assignment.
 - **Diary**: Personal daily notes, mood tracking, reflective historic calendar.
-- **Settings Hub**: Tabbed suite covering General, Notifications, Security & Sessions (password change & active sessions), Privacy, Appearance (light/dark mode toggle), and Connected Apps.
+- **Settings Hub**: Tabbed suite covering General, Notifications, Security & Sessions (password change & active sessions), Privacy, Appearance (light-only theme with 4 accent palettes: `emerald`, `blue`, `indigo`, `amber`), and Connected Apps.
 - **Support & Help Center**: In-app FAQ, feedback reporting, documentation links.
 - **Auth Flow**: Login, signup, password reset, onboarding wizard with in-memory token security.
 

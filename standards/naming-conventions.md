@@ -7,7 +7,7 @@ Use canonical repository names:
 - `.github`
 - `AIBO-BACKEND`
 - `AIBO-FRONTEND`
-- `AIBO-ENGINE`
+- `AIBO-ENGINE-V1.0` *(legacy `AIBO-ENGINE` is archived read-only)*
 
 ## Documentation
 

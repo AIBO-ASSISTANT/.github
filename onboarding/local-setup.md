@@ -120,7 +120,7 @@ cd AIBO-ENGINE-V1.0
 uv run pytest
 uv run mypy src
 
-# 2. Backend Unit & Integration Tests (343 tests)
+# 2. Backend Unit/Cov & Integration Tests (598 unit/cov + 167 integration)
 cd ../AIBO-BACKEND
 npm test
 npm run build
@@ -129,7 +129,7 @@ npm run build
 $env:PYTHON_EXEC = (Get-Command uv).Source
 npm run test:e2e
 
-# 4. Frontend Component & Unit Tests (87 tests)
+# 4. Frontend Component & Unit Tests (64 unit + 164 Vitest)
 cd ../AIBO-FRONTEND
 npm test
 npm run type-check

@@ -76,8 +76,13 @@ npm run type-check
 npm run build
 ```
 
-### 4. Live Full-Stack Scenarios (Against Running Docker Stack)
+### 4. Cross-Repository & Real-Stack E2E Suites
 ```powershell
-# With docker compose up -d active:
-python scripts/run_live_real_frontend_backend_scenarios.py
+# Backend <-> Engine cross-repository E2E (92 scenarios) + 7-op DB integration
+cd ../AIBO-BACKEND
+npm run test:e2e
+
+# Real-stack Browser -> Backend -> Engine -> MongoDB Playwright harness (see e2e-real-stack/README.md)
+cd ../AIBO-FRONTEND
+npx playwright test --config=playwright.real-stack.config.ts
 ```
