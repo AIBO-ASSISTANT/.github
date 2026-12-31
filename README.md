@@ -11,18 +11,20 @@ AIBO is an intelligent personal assistant that unifies natural language intent u
 
 ---
 
-## 1. Verified System Implementation Status (V1.0 Release Candidate)
+## 1. Verified System Implementation Status (V1.0 — Pre-Launch)
 
-| Subsystem / Area | Implementation Status | Test & Verification Evidence | Architecture & Production Notes |
+> **Programme Status:** `Phase 2` technical E2E roadmap accepted (`2026-12-31`). Formal **`M5`** release acceptance, **`M6`** launch authorization, cloud infrastructure provisioning, and legal license review remain **pending** — **`PRODUCTION: NO-GO`**.
+
+| Subsystem / Area | Implementation Status | Test & Verification Evidence (`main` CI) | Architecture Notes |
 | :--- | :---: | :--- | :--- |
-| **Cognitive Engine** (`AIBO-ENGINE-V1.0`) | **Verified / Production Ready** | **626 tests passed** (483 unit + 85 behavioral evals + 13 integration + 45 chat scenarios); MyPy 0 errors across 92 files | FastAPI 0.115, Pydantic 2.10, multi-provider LLM Gateway (Gemini Flash, OpenAI GPT-4o-mini, Local Ollama Qwen2.5), circuit breaker, deterministic fallback, monotonic execution budgets, and HMAC-SHA256 confirmation tokens. |
-| **Backend API Gateway** (`AIBO-BACKEND`) | **Verified / Production Ready** | **130 Jest tests passed** (15 suites); TypeScript 0 build errors | Express 5.2, Node 22+, Mongoose 9.6, MongoDB 6/7 authoritative persistence, Redis 7 (BullMQ event queues & distributed rate limiters), Socket.io 4.8 real-time hub, and dual-mode orchestration. |
-| **Web Frontend** (`AIBO-FRONTEND`) | **Verified / Production Ready** | **87 tests passed** (32 unit + 55 component); Vite build 833ms | React 19, Vite 8, React Router 7, Zustand 5, Recharts, dark/light theme tokens, Scheduler, Project Manager Kanban, Diary, Dashboard, and tabbed Settings Hub. |
-| **Full-Stack Live E2E** | **Verified / Production Ready** | **58 live scenarios passed** (100% pass rate in real HTTP/WebSocket harness) | Real Engine + Backend + isolated MongoDB test harness testing normal dialogue, task/schedule CRUD, clarification, confirmation replay prevention, cancellation safety, error injection (429, 503, timeouts), and durable state survival across restarts. |
-| **Notification Engine** | **Verified / Production Ready** | **100% perfection audit passed** (Sub-50ms Socket.io push + BullMQ queue + quiet hours) | Dual-channel real-time notifications with authoritative MongoDB persistence, category grouping, optimistic read state sync, and zero dropped messages. |
-| **Deployment & Containers** | **Verified / Production Ready** | Multi-container `docker-compose.yml` validated via `docker compose config` | Containerized topology: `aibo-frontend` (Nginx 8080), `aibo-backend` (5000), `aibo-engine` (5001), `mongodb` (Replica set `rs0` on 27017), `redis` (6379/6380), and `ollama` (11434). |
-| **Observability & Diagnostics** | **Verified / Production Ready** | Dedicated health probes and in-process metrics snapshots | Structured JSON logging (Pino and Structlog), request ID & correlation propagation (`x-request-id`, `x-correlation-id`), `/api/v1/health/live`, `/ready`, `/dependencies`, and `/metrics`. |
-| **Security Governance** | **Verified / Production Ready** | Zero DB mutation on security failure; HMAC token isolation certified | Constant-time HMAC confirmation validation, shared `ENGINE_SECRET` boundary, HttpOnly cookie refresh sessions, JWT access tokens, role-based controls, input sanitization, and security scanners. |
+| **Cognitive Engine** (`AIBO-ENGINE-V1.0`) | **Implemented (Pre-Launch)** | **1,031 passed, 1 skipped** (Pytest 3.13 CI), Ruff + MyPy (97 files) + `pip-audit` clean | FastAPI 0.141, Pydantic 2.13, `google-genai==3.12.0` + OpenAI + Ollama (`qwen2.5:7b`), monotonic execution budgets, `aibo-exec-proof-v1`, entropy-validated secrets. |
+| **Backend API Gateway** (`AIBO-BACKEND`) | **Implemented (Pre-Launch)** | **167 integration + 598 unit/cov tests passed** (`12/12` + `54/54` suites); `0` lint errors | Express 5, Node 22+, Mongoose 9.6 (bounded 5s/10s timeouts, `503 DATABASE_UNAVAILABLE`), Redis 7 / BullMQ 6.9, Socket.io, `ORCHESTRATION_MODE` default `canonical`. |
+| **Web Frontend** (`AIBO-FRONTEND`) | **Implemented (Pre-Launch)** | **64 unit + 164 Vitest component tests passed**; `8/8` CI checks incl. Playwright + axe | React 19, Vite 8, React Router 7, Zustand 5, Recharts, **light-only** semantic tokens (4 accent palettes: `emerald`, `blue`, `indigo`, `amber`), Scheduler, Kanban, Diary, Dashboard, Settings. |
+| **Cross-Repo E2E Suite** | **Implemented (Pre-Launch)** | **92/92 E2E scenarios passed** + **`7/7` live Kanban DB assertions** (`0` failures) | Real Engine + Backend + isolated MongoDB `rs0` + Redis testing canonical orchestration, confirmation replay prevention, idempotency, proof validation, and failure paths. |
+| **Notification Engine** | **Implemented (Pre-Launch)** | Real-time Socket.io + BullMQ queue + quiet-hours audit passing | Dual-channel real-time notifications with authoritative MongoDB persistence, category grouping, and optimistic read-state sync. |
+| **Deployment & Containers** | **Local Verified / Cloud Pending** | `docker-compose.yml` validated & running locally (`6/6` healthy); `docker-compose.production.yml` requires injected secret env files | Local topology: `aibo-frontend` (Nginx `8080`), `aibo-backend` (`5000`), `aibo-engine` (`5001`), `mongodb` (`rs0`), `redis` (`6380→6379`), and `ollama` (`11434`). Registry push & cloud staging/prod pending. |
+| **Observability & Diagnostics** | **Implemented (Pre-Launch)** | Dedicated health probes and in-process metrics snapshots | Structured JSON logging (Pino and Structlog), correlation propagation (`x-request-id`, `x-correlation-id`), `/api/v1/health/live`, `/ready`, `/dependencies`, and `/metrics`. |
+| **Security Governance** | **Implemented (Pre-Launch)** | Zero DB mutation on security failure; `aibo-exec-proof-v1` parity enforced | Server-authoritative confirmation tokens, shared `ENGINE_SECRET` boundary, HttpOnly cookie refresh sessions (2s TOCTOU grace), JWT access tokens, input sanitization, and secret/dependency scanners. |
 
 See the complete [Feature Maturity Matrix](docs/product/feature-maturity-matrix.md) and [Investor Scope Document](docs/product/AIBO_V1_INVESTOR_SCOPE_DOCUMENT.md) for granular breakdowns.
 
@@ -143,18 +145,19 @@ docker compose ps
 ## 6. Verification Commands Across Sub-Repositories
 
 ```powershell
-# 1. Cognitive Engine (626 tests + MyPy typecheck)
+# 1. Cognitive Engine (1,031 passed, 1 skipped in CI + Ruff + MyPy + pip-audit)
 cd AIBO-ENGINE-V1.0
 uv run pytest tests/ -v
 uv run mypy src
 
-# 2. Backend API Gateway (130 Jest tests + TS build + E2E suite)
+# 2. Backend API Gateway (167 int + 598 unit/cov + 92 cross-repo E2E)
 cd ../AIBO-BACKEND
-npm test
 npm run build
+npm test
+npm run test:integration
 npm run test:e2e
 
-# 3. Web Frontend (87 tests + typecheck + build)
+# 3. Web Frontend (64 unit + 164 Vitest + type-check + build)
 cd ../AIBO-FRONTEND
 npm test
 npm run type-check

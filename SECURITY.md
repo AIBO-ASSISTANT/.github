@@ -8,7 +8,7 @@ Security issues must be handled privately and with enough context for maintainer
 | --- | --- |
 | `AIBO-BACKEND` | Primary security scope: auth, sessions, validation, persistence, API exposure, logging, rate limiting. |
 | `AIBO-FRONTEND` | Browser auth behavior, token storage discipline, user data exposure, dependency risk. |
-| `AIBO-ENGINE` | Input validation, deterministic routing behavior, transport contract, future AI safety controls. |
+| `AIBO-ENGINE-V1.0` | Input validation, deterministic routing behavior, transport contract, LLM gateway & AI safety controls. |
 | `.github` | Governance docs, workflow templates, disclosure process, security standards. |
 
 ## Reporting a Vulnerability

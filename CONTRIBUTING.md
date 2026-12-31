@@ -99,7 +99,7 @@ Run the checks that apply to the repository changed:
 | --- | --- |
 | `AIBO-BACKEND` | `npm run lint`, `npm run test` |
 | `AIBO-FRONTEND` | `npm run lint`, `npm test`, `npm run build` when UI/build code changes |
-| `AIBO-ENGINE` | `python -m unittest discover -s tests` |
+| `AIBO-ENGINE-V1.0` | `uv run ruff check`, `uv run mypy src`, `uv run pytest` |
 | `.github` | review links, naming, issue forms, workflow syntax, and documentation status claims |
 
 If a check cannot be run, explain why in the pull request and identify the residual risk.

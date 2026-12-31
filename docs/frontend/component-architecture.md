@@ -12,7 +12,7 @@
 - **Data Visualization**: Recharts 3.10+ for analytics and productivity metric charts
 - **Icons & Styling**: Lucide React, vanilla CSS design tokens (`scripts/check-design-tokens.mjs` linter)
 - **Real-Time Communication**: `socket.io-client` with automatic reconnection
-- **Testing**: Vitest 5 (`npm run test:component`) + Node native test runner (`npm run test:unit`) (87 tests total)
+- **Testing**: Vitest (`npm run test:component`) + Node native test runner (`npm run test:unit`) (`64` unit + `164` component tests on `main` CI)
 
 ---
 
@@ -26,7 +26,7 @@ src/
 │   ├── layouts/          # Root application layouts (Header, Sidebar, Shell)
 │   ├── providers/        # Global providers (Auth, Theme, Toast, Socket)
 │   ├── router/           # React Router v7 route definitions and guards
-│   └── theme/            # Theme tokens, dark/light mode definitions
+│   └── theme/            # Light-only theme tokens (4 accents: emerald, blue, indigo, amber)
 ├── features/             # Feature domains (vertical slices)
 │   ├── account/          # User profile and account preferences
 │   ├── auth/             # Login, signup, password reset, session recovery

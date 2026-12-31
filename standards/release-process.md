@@ -20,19 +20,19 @@ Before any version is tagged as a Release Candidate (`vX.Y.Z-rcN`) or promoted t
 
 ```mermaid
 graph TD
-    A["1. Automated CI Matrix (1,128 tests)"] --> B["2. Multi-Container Preflight (phase11_preflight.py)"]
-    B --> C["3. E2E Scenario Smoke Suite (phase11_smoke.ps1)"]
+    A["1. Automated CI Matrix (2,116 tests + 1 skipped)"] --> B["2. Env Schema & Compose Validation"]
+    B --> C["3. Container Runtime Smoke & Real-Stack E2E"]
     C --> D["4. Rollback Runbook Sign-off (V1.0_PRODUCTION_ROLLBACK_RUNBOOK.md)"]
     D --> E["5. Git Tag & Release Notes Generation"]
 ```
 
-1. **Automated Verification**: Complete passing suite of 1,128 tests:
-   - Backend unit/integration: 343 tests
-   - Cross-repo E2E scenarios: 92 tests
-   - Frontend components: 87 tests
-   - Engine cognitive suite: 606 tests
-2. **Environment Preflight**: Execute `python scripts/phase11_preflight.py` to validate container configurations, network boundaries, and variable schemas.
-3. **Smoke Execution**: Run `scripts/phase11_smoke.ps1` against a candidate staging cluster to verify end-to-end user flows without state corruption.
+1. **Automated Verification**: Complete passing matrix across `main` CI:
+   - Backend unit/coverage (`598`) + integration (`167`): `765` tests
+   - Cross-repo E2E scenarios: `92` tests
+   - Frontend unit (`64`) + Vitest component (`164`): `228` tests
+   - Engine Pytest suite (Python 3.13): `1,031 passed, 1 skipped`
+2. **Environment & Compose Validation**: Validate secret-injected env files against `AIBO-BACKEND` `env.validation.ts` and `AIBO-ENGINE-V1.0` `src/config/settings.py`, and run `docker compose -f docker-compose.production.yml config`.
+3. **Smoke Execution**: Execute container readiness/smoke verification and Playwright real-stack E2E (`AIBO-FRONTEND/e2e-real-stack`) against a staging cluster before promotion.
 4. **Rollback Review**: Confirm that database changes are backward-compatible and rollback steps in [`../operations/V1.0_PRODUCTION_ROLLBACK_RUNBOOK.md`](../operations/V1.0_PRODUCTION_ROLLBACK_RUNBOOK.md) are executable.
 
 ---

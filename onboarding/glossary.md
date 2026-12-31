@@ -4,7 +4,7 @@
 | --- | --- |
 | Access token | Short-lived bearer token returned to the frontend and stored in memory. |
 | Refresh token | Backend-managed browser session token stored in an HttpOnly cookie. |
-| Engine | `AIBO-ENGINE`, the deterministic AI domain layer. |
+| Engine | `AIBO-ENGINE-V1.0`, the deterministic AI cognitive layer (legacy `AIBO-ENGINE` is archived read-only). |
 | Classification | Engine output identifying intent and confidence. |
 | Entity extraction | Engine process that extracts fields such as date, time, title, participant, or priority. |
 | Action candidate | Engine-routed structured action proposal, such as `task.create`. |

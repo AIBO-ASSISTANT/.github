@@ -14,20 +14,20 @@ AIBO Assistant enforces strict Semantic Versioning (`MAJOR.MINOR.PATCH`) across 
 
 ```mermaid
 graph LR
-    A["1. Code Freeze & Branching"] --> B["2. Automated Full Matrix CI (1,128 tests)"]
-    B --> C["3. Multi-Container Preflight (phase11_preflight.py)"]
-    C --> D["4. Smoke Scenario Testing (phase11_smoke.ps1)"]
+    A["1. Code Freeze & Branching"] --> B["2. Automated Full Matrix CI (2,116 tests + 1 skipped)"]
+    B --> C["3. Env Schema & Compose Validation"]
+    C --> D["4. Smoke & Real-Stack E2E Testing"]
     D --> E["5. Production Tag & Release Notes"]
 ```
 
 1. **Feature Freeze**: Changes are merged into `main` after passing branch protection status checks.
 2. **Automated Verification**: Complete test matrix executes:
-   - Backend unit and integration tests (343 tests)
-   - Cross-repo E2E scenarios (92 scenarios)
-   - Frontend Vitest components (87 tests)
-   - Engine Pytest suite (606 tests)
-3. **Preflight Audit**: Release engineers run `python scripts/phase11_preflight.py` to verify container configurations, environment variables, and network topologies.
-4. **Smoke Scenario Execution**: Automated smoke testing runs `scripts/phase11_smoke.ps1` against a candidate staging cluster to verify end-to-end user workflows without state corruption.
+   - Backend unit/coverage (`598`) and integration (`167`) tests
+   - Cross-repo E2E scenarios (`92` scenarios)
+   - Frontend unit (`64`) and Vitest component (`164`) tests
+   - Engine Pytest suite (`1,031 passed, 1 skipped` on Python 3.13)
+3. **Preflight Audit**: Validate secret-injected env files against `env.validation.ts` and `src/config/settings.py`, and verify `docker-compose.production.yml` interpolation.
+4. **Smoke Scenario Execution**: Run container readiness/smoke verification and `AIBO-FRONTEND/e2e-real-stack` against a candidate staging cluster to verify end-to-end user workflows without state corruption.
 5. **Tagging & Documentation**: Release tags (`v1.0.0`, etc.) are minted with corresponding release notes formatted according to [`../templates/release-notes-template.md`](../templates/release-notes-template.md).
 
 ---
